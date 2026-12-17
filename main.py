@@ -61,7 +61,9 @@ def main() -> int:
     history.append({"ts": int(time.time()), "topic": pkg["topic"], "results": results})
     save_history(history)
     log.info("done: %s", results)
-    return 1 if any(str(v).startswith("FAILED") for v in results.values()) else 0
+    # Exit 3 = video was made but a platform failed. The workflow must NOT re-run the
+    # whole pipeline in that case, or platforms that worked would get a duplicate post.
+    return 3 if any(str(v).startswith("FAILED") for v in results.values()) else 0
 
 
 if __name__ == "__main__":

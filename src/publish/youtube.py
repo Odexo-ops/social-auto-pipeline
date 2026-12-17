@@ -12,10 +12,14 @@ from ..common import env, log
 
 
 def upload(video: Path, meta: dict, privacy: str) -> str:
+    cid = env("YOUTUBE_CLIENT_ID")
+    # The client ID is not a secret; logging its shape helps spot a wrong paste.
+    log.info("youtube: client id %s...%s (len %d, looks valid: %s)", cid[:6], cid[-27:], len(cid),
+             cid.endswith(".apps.googleusercontent.com"))
     creds = Credentials(
         token=None,
         refresh_token=env("YOUTUBE_REFRESH_TOKEN"),
-        client_id=env("YOUTUBE_CLIENT_ID"),
+        client_id=cid,
         client_secret=env("YOUTUBE_CLIENT_SECRET"),
         token_uri="https://oauth2.googleapis.com/token",
         scopes=["https://www.googleapis.com/auth/youtube.upload"],

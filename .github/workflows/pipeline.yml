@@ -72,7 +72,12 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="--dry-run"
           fi
-          python main.py $ARGS || { echo "first attempt failed, retrying in 3 minutes"; sleep 180; python main.py $ARGS; }
+          # Retry once only if the run failed BEFORE publishing (exit 1, e.g. Gemini overloaded).
+          # Exit 3 means something was already posted, so re-running would duplicate it.
+          set +e
+          python main.py $ARGS; code=$?
+          if [ $code -eq 1 ]; then echo "failed before publishing, retrying in 3 minutes"; sleep 180; python main.py $ARGS; code=$?; fi
+          exit $code
 
       - name: Save video as artifact
         if: always()

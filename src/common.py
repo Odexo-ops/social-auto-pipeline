@@ -36,7 +36,7 @@ def load_env_file() -> None:
 
 
 def env(name: str, required: bool = True) -> str | None:
-    val = os.environ.get(name) or None
+    val = (os.environ.get(name) or "").strip() or None  # pasted secrets often carry spaces/newlines
     if required and not val:
         raise RuntimeError(f"Missing required secret/env var: {name}")
     return val
