@@ -1,19 +1,22 @@
 # Edit this file to change what the pipeline makes. No code changes needed.
 
 niche:
-  name: "Tech & AI explainers"
+  name: "Trending topics explained"
   description: >
-    Short, accurate explainers about new technology, AI tools, gadgets and
-    useful software tricks for a global English-speaking audience.
+    Whatever is trending right now (tech, entertainment, sports, science, money,
+    viral stories, culture), explained quickly and accurately: what happened,
+    why people care, and what it means. Global English-speaking audience.
   language: "English"
   # Topics that must never be used (safety + monetization)
-  avoid: ["politics", "medical advice", "financial advice", "violence", "celebrities' private lives"]
+  # Advertiser-unfriendly or high-risk topics are skipped
+  avoid: ["elections and party politics", "deaths and tragedies", "violence or crime details",
+          "medical advice", "financial advice", "celebrities' private lives", "unconfirmed rumours"]
 
 trends:
   google_trends_geo: ["US", "GB", "IN"]
   youtube_region: "US"
-  youtube_category_id: "28"     # 28 = Science & Technology
-  reddit_subreddits: ["technology", "artificial", "gadgets"]
+  youtube_category_id: ""       # empty = all categories
+  reddit_subreddits: []         # Reddit blocks GitHub's servers, so it is off
   history_days: 30              # do not repeat a topic used in the last N days
 
 video:

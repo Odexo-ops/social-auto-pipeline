@@ -17,12 +17,11 @@ def youtube_trending(region: str, category_id: str) -> list[str]:
     key = env("YOUTUBE_API_KEY", required=False)
     if not key:
         return []
-    r = HTTP.get(
-        "https://www.googleapis.com/youtube/v3/videos",
-        params={"part": "snippet", "chart": "mostPopular", "regionCode": region,
-                "videoCategoryId": category_id, "maxResults": 25, "key": key},
-        timeout=20,
-    )
+    params = {"part": "snippet", "chart": "mostPopular", "regionCode": region,
+              "maxResults": 25, "key": key}
+    if category_id:
+        params["videoCategoryId"] = category_id
+    r = HTTP.get("https://www.googleapis.com/youtube/v3/videos", params=params, timeout=20)
     r.raise_for_status()
     return [i["snippet"]["title"] for i in r.json().get("items", [])]
 
