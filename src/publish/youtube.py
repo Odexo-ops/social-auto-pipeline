@@ -27,6 +27,8 @@ def upload(video: Path, meta: dict, privacy: str) -> str:
             "description": meta.get("description", ""),
             "tags": meta.get("tags", [])[:15],
             "categoryId": "24",  # 24 = Entertainment (fits mixed trending topics)
+            "defaultLanguage": "en",
+            "defaultAudioLanguage": "en",
         },
         "status": {
             "privacyStatus": privacy,

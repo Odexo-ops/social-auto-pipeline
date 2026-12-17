@@ -27,7 +27,7 @@ def _ass_time(t: float) -> str:
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
-def write_captions(script: str, total: float, out: Path, w: int, h: int) -> Path:
+def write_captions(script: str, total: float, out: Path, w: int, h: int, hook: str | None = None) -> Path:
     """Short caption chunks (~4 words) timed by word share of the audio length."""
     words = script.split()
     chunks = [" ".join(words[i:i + 4]) for i in range(0, len(words), 4)]
@@ -41,6 +41,7 @@ PlayResY: {h}
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
 Style: Cap,DejaVu Sans,78,&H00FFFFFF,&H00000000,&H80000000,1,1,6,2,2,60,60,{int(h * 0.30)}
+Style: Hook,DejaVu Sans,92,&H00FFFFFF,&H006D4DFF,&HFF000000,1,3,18,0,8,70,70,{int(h * 0.12)}
 
 [Events]
 Format: Layer, Start, End, Style, Text
@@ -51,11 +52,16 @@ Format: Layer, Start, End, Style, Text
         text = c.upper().replace("{", "(").replace("}", ")")
         lines.append(f"Dialogue: 0,{_ass_time(t)},{_ass_time(end)},Cap,{text}")
         t = end
+    if hook:
+        # coral box title card for the first ~3s: tells scrollers what the video is about
+        hook_txt = hook.upper().replace("{", "(").replace("}", ")")
+        lines.insert(0, f"Dialogue: 1,{_ass_time(0)},{_ass_time(min(3.0, total))},Hook,{{\\fad(0,250)}}{hook_txt}")
     out.write_text(header + "\n".join(lines) + "\n", encoding="utf-8")
     return out
 
 
-def build(clips: list[Path], voice_wav: Path, script: str, out_mp4: Path, cfg: dict) -> Path:
+def build(clips: list[Path], voice_wav: Path, script: str, out_mp4: Path, cfg: dict,
+          hook: str | None = None) -> Path:
     v = cfg["video"]
     w, h, fps = v["width"], v["height"], v["fps"]
     work = out_mp4.parent
@@ -80,7 +86,7 @@ def build(clips: list[Path], voice_wav: Path, script: str, out_mp4: Path, cfg: d
     _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)])
 
     # 3) captions + voice
-    ass = write_captions(script, total - 0.6, work / "captions.ass", w, h)
+    ass = write_captions(script, total - 0.6, work / "captions.ass", w, h, hook)
     _run(["ffmpeg", "-y", "-i", str(joined), "-i", str(voice_wav),
           "-vf", f"ass={ass.name}", "-map", "0:v", "-map", "1:a",
           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",

@@ -36,36 +36,66 @@ def make_package(cfg: dict, trends: dict[str, list[str]], recent_topics: list[st
     """One call: pick topic + write script + per-platform metadata (saves free-tier quota)."""
     n, v = cfg["niche"], cfg["video"]
     words = int(v["target_seconds"] * v["words_per_minute"] / 60)
-    prompt = f"""You run a faceless short-video channel.
+    countries = ", ".join(cfg["trends"]["google_trends_geo"])
+    prompt = f"""You run "{cfg['channel']['name']}", a faceless short-video channel.
 Niche: {n['name']} - {n['description']}
-Language: {n['language']}. Never cover: {', '.join(n['avoid'])}.
+Audience: English speakers in {countries}. Language: {n['language']}.
+Never cover: {', '.join(n['avoid'])}.
 
-Today's trending signals (JSON): {json.dumps(trends, ensure_ascii=False)}
+Today's trending signals (JSON). "google_trends_ranked" is sorted so terms trending in
+the MOST target countries come first; each has real news headlines/snippets:
+{json.dumps(trends, ensure_ascii=False)}
+
 Topics already used recently (do NOT repeat or closely paraphrase): {json.dumps(recent_topics, ensure_ascii=False)}
 
 Task:
-1. Pick the ONE trend that best fits the niche and that viewers will want explained.
-   If nothing fits, pick an evergreen niche topic that is related to a trend.
-2. Write an ORIGINAL voiceover script of about {words} words: strong hook in the first
-   sentence, concrete facts, a clear takeaway, ends with a short call to follow.
-   Only state facts you are confident are true; no made-up numbers or quotes.
-   Plain spoken sentences, no emojis, no stage directions.
-3. Give 4-6 short English stock-footage search terms that match the script in order.
-4. Platform metadata.
+1. Pick the ONE trend with the widest reach: prefer terms trending in several countries,
+   with high traffic, that a general audience will want explained. It MUST have news
+   context in the data above.
+2. FACTS: build the script ONLY from the news headlines/snippets provided. Do not add
+   numbers, names, dates or quotes that are not in them. If something is uncertain,
+   say "reports say". Never present rumours as fact.
+3. Script: about {words} words of ORIGINAL spoken English.
+   - Sentence 1 is the HOOK (max 12 words): a surprising fact or question about the
+     topic, no greeting, no "in this video".
+   - Then: what happened, why people care, what it means / what happens next.
+   - End with one short line: "Follow {cfg['channel']['name']} for more trends."
+   - Plain sentences, no emojis, no stage directions, no lists.
+4. "hook_text": 3-6 punchy words for the on-screen title card (ALL CAPS ok).
+5. "footage_queries": 4-6 short English stock-footage search terms matching the script
+   in order (generic visuals - no real people's names, no logos).
+6. SEO metadata (keyword-first: put the exact trending term people search near the start):
+   - youtube.title: <=70 chars, trending term in the first 40 chars, curiosity, ends with " #Shorts"
+   - youtube.description: 2 short sentences summarising the story with the main keywords,
+     then a blank line, then "Follow for daily trend explainers." then 3-5 hashtags
+   - youtube.tags: 8-12 tags, most specific first (trend term, related names/places, category)
+   - facebook.caption: 1-2 sentence hook + question to drive comments + 3-5 hashtags
+   - tiktok.caption: <=150 chars, hook + 3-5 hashtags (mix the trend tag with broad ones
+     like #news #trending #explained)
 
 Return ONLY JSON with exactly these keys:
 {{
  "topic": str,
+ "countries": [str],
  "why_trending": str,
+ "hook_text": str,
  "script": str,
  "footage_queries": [str],
- "youtube": {{"title": str (<=90 chars, include #Shorts), "description": str, "tags": [str]}},
- "facebook": {{"caption": str (with 3-5 hashtags at end)}},
- "tiktok": {{"caption": str (<=150 chars incl. 3-5 hashtags)}}
+ "youtube": {{"title": str, "description": str, "tags": [str]}},
+ "facebook": {{"caption": str}},
+ "tiktok": {{"caption": str}}
 }}"""
     pkg = ask_json(cfg["llm"]["model"], prompt)
-    for k in ("topic", "script", "footage_queries", "youtube", "facebook", "tiktok"):
+    for k in ("topic", "hook_text", "script", "footage_queries", "youtube", "facebook", "tiktok"):
         if k not in pkg:
             raise RuntimeError(f"LLM response missing '{k}'")
-    log.info("topic chosen: %s", pkg["topic"])
+    title = pkg["youtube"]["title"]
+    if "#shorts" not in title.lower():
+        title = title[:90].rstrip() + " #Shorts"
+    pkg["youtube"]["title"] = title[:100]
+    log.info("topic chosen: %s (%s)", pkg["topic"], ", ".join(pkg.get("countries", [])))
+    log.info("hook: %s", pkg["hook_text"])
+    log.info("youtube title: %s", pkg["youtube"]["title"])
+    log.info("tags: %s", pkg["youtube"].get("tags"))
+    log.info("tiktok caption: %s", pkg["tiktok"]["caption"])
     return pkg

@@ -28,7 +28,7 @@ def main() -> int:
 
     wav = tts.synthesize(pkg["script"], cfg["tts"]["voice"], WORK / "voice.wav")
     clips = visuals.fetch_clips(pkg["footage_queries"], WORK / "clips")
-    video = render.build(clips, wav, pkg["script"], WORK / "final.mp4", cfg)
+    video = render.build(clips, wav, pkg["script"], WORK / "final.mp4", cfg, pkg.get("hook_text"))
 
     results: dict[str, str] = {}
     if args.dry_run:

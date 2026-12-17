@@ -1,5 +1,8 @@
 # Edit this file to change what the pipeline makes. No code changes needed.
 
+channel:
+  name: "Trend Nook"
+
 niche:
   name: "Trending topics explained"
   description: >
@@ -13,7 +16,9 @@ niche:
           "medical advice", "financial advice", "celebrities' private lives", "unconfirmed rumours"]
 
 trends:
-  google_trends_geo: ["US", "GB", "IN"]
+  # High-value English markets (highest ad rates). Terms trending in several of these
+  # at once are preferred because they reach the most people.
+  google_trends_geo: ["US", "GB", "CA", "AU"]
   youtube_region: "US"
   youtube_category_id: ""       # empty = all categories
   reddit_subreddits: []         # Reddit blocks GitHub's servers, so it is off

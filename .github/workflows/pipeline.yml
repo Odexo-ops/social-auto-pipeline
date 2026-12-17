@@ -2,10 +2,13 @@ name: auto-post
 
 on:
   schedule:
-    # Times are UTC. 03:17, 09:17, 14:47 UTC = 08:47, 14:47, 20:17 Sri Lanka time
-    - cron: "17 3 * * *"
-    - cron: "17 9 * * *"
-    - cron: "47 14 * * *"
+    # Times are UTC, chosen for the US/UK/Canada/Australia audience:
+    # 12:07 UTC = 7am New York / 12pm London      (17:37 Sri Lanka)
+    # 17:07 UTC = 12pm New York / 5pm London      (22:37 Sri Lanka)
+    # 23:07 UTC = 6pm New York / 10am Sydney      (04:37 Sri Lanka)
+    - cron: "7 12 * * *"
+    - cron: "7 17 * * *"
+    - cron: "7 23 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
