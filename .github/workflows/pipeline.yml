@@ -1,0 +1,90 @@
+name: auto-post
+
+on:
+  schedule:
+    # Times are UTC. 03:17, 09:17, 14:47 UTC = 08:47, 14:47, 20:17 Sri Lanka time
+    - cron: "17 3 * * *"
+    - cron: "17 9 * * *"
+    - cron: "47 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Make the video but do not publish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # to commit data/history.json (avoids repeating topics)
+
+concurrency:
+  group: auto-post
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+
+      - name: Cache voice model
+        uses: actions/cache@v4
+        with:
+          path: voices
+          key: piper-en_US-lessac-medium
+
+      - name: Download voice model
+        run: |
+          mkdir -p voices
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium
+          [ -f voices/en_US-lessac-medium.onnx ] || curl -fsSL -o voices/en_US-lessac-medium.onnx "$base/en_US-lessac-medium.onnx"
+          [ -f voices/en_US-lessac-medium.onnx.json ] || curl -fsSL -o voices/en_US-lessac-medium.onnx.json "$base/en_US-lessac-medium.onnx.json"
+
+      - name: Run pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            python main.py --dry-run
+          else
+            python main.py
+          fi
+
+      - name: Save video as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ github.run_id }}
+          path: |
+            work/final.mp4
+            work/package.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit topic history
+        if: always()
+        run: |
+          git config user.name "auto-post-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/history.json || true
+          git diff --cached --quiet || (git commit -m "history: $(date -u +%F_%H%M)" && git push)

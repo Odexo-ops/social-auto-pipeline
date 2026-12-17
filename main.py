@@ -1,0 +1,68 @@
+"""Trend -> script -> voice -> video -> publish. Run: python main.py [--dry-run]"""
+import argparse
+import json
+import shutil
+import time
+
+from src import llm, render, trends, tts, visuals
+from src.common import WORK, load_config, load_env_file, load_history, log, save_history
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true", help="make the video but do not publish")
+    args = ap.parse_args()
+
+    load_env_file()
+    cfg = load_config()
+    shutil.rmtree(WORK, ignore_errors=True)
+    WORK.mkdir(parents=True)
+
+    history = load_history()
+    cutoff = time.time() - cfg["trends"]["history_days"] * 86400
+    recent = [h["topic"] for h in history if h.get("ts", 0) >= cutoff]
+
+    signals = trends.collect(cfg)
+    pkg = llm.make_package(cfg, signals, recent)
+    (WORK / "package.json").write_text(json.dumps(pkg, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    wav = tts.synthesize(pkg["script"], cfg["tts"]["voice"], WORK / "voice.wav")
+    clips = visuals.fetch_clips(pkg["footage_queries"], WORK / "clips")
+    video = render.build(clips, wav, pkg["script"], WORK / "final.mp4", cfg)
+
+    results: dict[str, str] = {}
+    if args.dry_run:
+        results["mode"] = "dry-run (nothing published)"
+    else:
+        p = cfg["publish"]
+        if p.get("facebook"):
+            try:
+                from src.publish import facebook
+                results["facebook"] = "ok " + facebook.post_reel(video, pkg["facebook"]["caption"], p["graph_api_version"])
+            except Exception as e:  # keep going so other platforms still post
+                log.error("facebook failed: %s", e)
+                results["facebook"] = f"FAILED: {e}"[:200]
+        if p.get("youtube"):
+            try:
+                from src.publish import youtube
+                results["youtube"] = "ok " + youtube.upload(video, pkg["youtube"], p["youtube_privacy"])
+            except Exception as e:
+                log.error("youtube failed: %s", e)
+                results["youtube"] = f"FAILED: {e}"[:200]
+        results["tiktok"] = "manual: post the video below with the caption"
+
+    if cfg["publish"].get("telegram"):
+        try:
+            from src.publish import telegram
+            telegram.send(video, pkg, results)
+        except Exception as e:
+            log.error("telegram failed: %s", e)
+
+    history.append({"ts": int(time.time()), "topic": pkg["topic"], "results": results})
+    save_history(history)
+    log.info("done: %s", results)
+    return 1 if any(str(v).startswith("FAILED") for v in results.values()) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

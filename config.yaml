@@ -1,0 +1,38 @@
+# Edit this file to change what the pipeline makes. No code changes needed.
+
+niche:
+  name: "Tech & AI explainers"
+  description: >
+    Short, accurate explainers about new technology, AI tools, gadgets and
+    useful software tricks for a global English-speaking audience.
+  language: "English"
+  # Topics that must never be used (safety + monetization)
+  avoid: ["politics", "medical advice", "financial advice", "violence", "celebrities' private lives"]
+
+trends:
+  google_trends_geo: ["US", "GB", "IN"]
+  youtube_region: "US"
+  youtube_category_id: "28"     # 28 = Science & Technology
+  reddit_subreddits: ["technology", "artificial", "gadgets"]
+  history_days: 30              # do not repeat a topic used in the last N days
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  target_seconds: 45            # Shorts/Reels/TikTok length target
+  words_per_minute: 150
+
+llm:
+  # Model IDs change often; copy the exact ID from Google AI Studio if this fails.
+  model: "gemini-flash-latest"
+
+tts:
+  voice: "en_US-lessac-medium"
+
+publish:
+  facebook: true                # Page Reels via Graph API (full auto)
+  youtube: true                 # stays private until your API project passes YouTube's audit
+  youtube_privacy: "public"
+  telegram: true                # sends the finished video + captions to you (for TikTok manual post)
+  graph_api_version: "v23.0"

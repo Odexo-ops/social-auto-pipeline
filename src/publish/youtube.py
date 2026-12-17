@@ -1,0 +1,45 @@
+"""Upload to YouTube with the Data API.
+NOTE: until your Google Cloud project passes YouTube's API audit, YouTube locks
+these uploads to private. Apply here: https://support.google.com/youtube/contact/yt_api_form
+"""
+from pathlib import Path
+
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+from ..common import env, log
+
+
+def upload(video: Path, meta: dict, privacy: str) -> str:
+    creds = Credentials(
+        token=None,
+        refresh_token=env("YOUTUBE_REFRESH_TOKEN"),
+        client_id=env("YOUTUBE_CLIENT_ID"),
+        client_secret=env("YOUTUBE_CLIENT_SECRET"),
+        token_uri="https://oauth2.googleapis.com/token",
+        scopes=["https://www.googleapis.com/auth/youtube.upload"],
+    )
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    body = {
+        "snippet": {
+            "title": meta["title"][:100],
+            "description": meta.get("description", ""),
+            "tags": meta.get("tags", [])[:15],
+            "categoryId": "28",
+        },
+        "status": {
+            "privacyStatus": privacy,
+            "selfDeclaredMadeForKids": False,
+            # AI voice + stock footage of real events is not "realistic synthetic" by default,
+            # but set True if you ever generate realistic people/events.
+            "containsSyntheticMedia": False,
+        },
+    }
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    log.info("youtube: uploaded id=%s", resp["id"])
+    return resp["id"]
