@@ -43,4 +43,4 @@ publish:
   youtube: false                # set true after the YOUTUBE_* secrets are added
   youtube_privacy: "public"
   telegram: false               # Telegram bot creation is blocked on this account for now
-  graph_api_version: "v23.0"
+  graph_api_version: "v27.0"   # current version shown in Graph API Explorer (Dec 2026)
