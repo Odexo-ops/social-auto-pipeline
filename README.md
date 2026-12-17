@@ -6,7 +6,7 @@ Free, automatic short-video pipeline that runs on GitHub Actions:
 trends (Google Trends, YouTube trending, Reddit)
   -> Gemini picks a topic + writes an original script + titles/hashtags
   -> Piper TTS voiceover (offline, free)
-  -> Pexels stock clips (free)
+  -> Pixabay stock clips (free)
   -> ffmpeg: 1080x1920 video with burned-in captions
   -> Facebook Page Reel (auto) + YouTube (auto) + Telegram (video + TikTok caption)
 ```
@@ -30,7 +30,7 @@ scripts original and the niche focused; review a few videos every week.
 Add each value under **Repo → Settings → Secrets and variables → Actions → New repository secret**.
 
 1. **GEMINI_API_KEY** – https://aistudio.google.com → Get API key.
-2. **PEXELS_API_KEY** – https://www.pexels.com/api → sign up → key.
+2. **PIXABAY_API_KEY** – sign up at https://pixabay.com, then open https://pixabay.com/api/docs/ (your key is shown there). Pexels paused new API keys.
 3. **TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID**
    - Telegram → @BotFather → `/newbot` → copy token.
    - Send any message to your bot, then open
