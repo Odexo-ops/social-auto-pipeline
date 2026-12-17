@@ -45,5 +45,14 @@
       "youtube": "FAILED: ('invalid_client: The OAuth client was not found.', {'error': 'invalid_client', 'error_description': 'The OAuth client was not found.'})",
       "tiktok": "manual: post the video below with the caption"
     }
+  },
+  {
+    "ts": 1797542037,
+    "topic": "Micron earnings",
+    "results": {
+      "facebook": "ok 1178596491696225",
+      "youtube": "FAILED: ('invalid_client: The OAuth client was not found.', {'error': 'invalid_client', 'error_description': 'The OAuth client was not found.'})",
+      "tiktok": "manual: post the video below with the caption"
+    }
   }
 ]
