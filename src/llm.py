@@ -66,6 +66,20 @@ def _call(model: str, prompt: str) -> str:
     raise RuntimeError("Gemini failed on all models (overloaded or quota used up)")
 
 
+def clean_hashtags(text: str) -> str:
+    """'#world chess' -> '#worldchess'. Fixes multi-word hashtags in the trailing tag block."""
+    m = re.search(r"(#[^\n]*)$", text.strip())
+    if not m:
+        return text.strip()
+    head = text.strip()[: m.start()].rstrip()
+    tags = []
+    for raw in re.findall(r"#([^#]+)", m.group(1)):
+        tag = re.sub(r"[^\w]", "", raw.strip().replace(" ", ""))
+        if tag and tag.lower() not in {t.lower() for t in tags}:
+            tags.append(tag)
+    return (head + " " if head else "") + " ".join("#" + t for t in tags)
+
+
 def ask_json(model: str, prompt: str) -> dict:
     text = _call(model, prompt)
     text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
@@ -129,6 +143,25 @@ Return ONLY JSON with exactly these keys:
     for k in ("topic", "hook_text", "script", "footage_queries", "youtube", "facebook", "tiktok"):
         if k not in pkg:
             raise RuntimeError(f"LLM response missing '{k}'")
+    # Too-short scripts make 15-20s videos; ask once more to expand to the target length.
+    if len(pkg["script"].split()) < words * 0.75:
+        log.info("script too short (%d words), asking to expand", len(pkg["script"].split()))
+        try:
+            fix = ask_json(cfg["llm"]["model"], f"""Expand this short-video voiceover to about {words} words.
+Keep the same first sentence (hook), keep every fact, add only context that is in these news notes:
+{json.dumps(trends.get('google_trends_ranked', [])[:8], ensure_ascii=False)}
+Keep the last line "Follow {cfg['channel']['name']} for more trends."
+Script: {pkg['script']}
+Return ONLY JSON: {{"script": str}}""")
+            if len(fix.get("script", "").split()) > len(pkg["script"].split()):
+                pkg["script"] = fix["script"]
+        except Exception as e:  # noqa: BLE001 - keep the short script rather than fail
+            log.warning("expand failed: %s", e)
+
+    for key in ("facebook", "tiktok"):
+        pkg[key]["caption"] = clean_hashtags(pkg[key]["caption"])
+    pkg["youtube"]["description"] = clean_hashtags(pkg["youtube"].get("description", ""))
+
     title = pkg["youtube"]["title"]
     if "#shorts" not in title.lower():
         title = title[:90].rstrip() + " #Shorts"
