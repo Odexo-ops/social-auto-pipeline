@@ -10,27 +10,60 @@ from .common import HTTP, env, log
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
-def _call(model: str, prompt: str, retries: int = 4) -> str:
+def _try_model(model: str, body: dict, key: str, retries: int) -> str | None:
+    for attempt in range(retries):
+        try:
+            r = HTTP.post(API.format(model=model), params={"key": key}, json=body, timeout=240)
+        except (requests.Timeout, requests.ConnectionError) as e:
+            log.warning("gemini %s network error (%s), retrying", model, type(e).__name__)
+            time.sleep(10)
+            continue
+        if r.status_code in (404, 400):
+            log.warning("gemini %s unavailable (%s): %s", model, r.status_code, r.text[:200])
+            return None
+        if r.status_code == 429 or r.status_code >= 500:
+            wait = 15 * (attempt + 1)  # free tier: overloaded/rate-limited, back off
+            log.warning("gemini %s %s, retrying in %ss", model, r.status_code, wait)
+            time.sleep(wait)
+            continue
+        r.raise_for_status()
+        return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    return None
+
+
+def _fallback_models(key: str, skip: str) -> list[str]:
+    """Other Flash models this key can use (names change often, so ask the API)."""
+    try:
+        r = HTTP.get("https://generativelanguage.googleapis.com/v1beta/models",
+                     params={"key": key, "pageSize": 200}, timeout=30)
+        r.raise_for_status()
+        names = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+                 if "generateContent" in m.get("supportedGenerationMethods", [])]
+    except Exception as e:  # noqa: BLE001
+        log.warning("could not list gemini models: %s", e)
+        names = []
+    flash = [n for n in names if "flash" in n and n != skip
+             and not any(x in n for x in ("image", "tts", "audio", "live", "embedding", "preview-tts"))]
+    # prefer stable aliases, then lite variants
+    flash.sort(key=lambda n: ("latest" not in n, "lite" in n, "preview" in n or "exp" in n, n))
+    return (["gemini-flash-lite-latest"] if "gemini-flash-lite-latest" != skip else []) + flash[:5]
+
+
+def _call(model: str, prompt: str) -> str:
     key = env("GEMINI_API_KEY")
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"},
     }
-    for attempt in range(retries):
-        try:
-            r = HTTP.post(API.format(model=model), params={"key": key}, json=body, timeout=240)
-        except (requests.Timeout, requests.ConnectionError) as e:
-            log.warning("gemini network error (%s), retrying", type(e).__name__)
-            time.sleep(10)
-            continue
-        if r.status_code == 429 or r.status_code >= 500:
-            wait = 20 * (attempt + 1)  # free tier has low RPM: back off
-            log.warning("gemini %s, retrying in %ss", r.status_code, wait)
-            time.sleep(wait)
-            continue
-        r.raise_for_status()
-        return r.json()["candidates"][0]["content"]["parts"][0]["text"]
-    raise RuntimeError("Gemini failed after retries")
+    text = _try_model(model, body, key, retries=3)
+    if text is not None:
+        return text
+    for alt in dict.fromkeys(_fallback_models(key, model)):
+        log.info("gemini: trying fallback model %s", alt)
+        text = _try_model(alt, body, key, retries=2)
+        if text is not None:
+            return text
+    raise RuntimeError("Gemini failed on all models (overloaded or quota used up)")
 
 
 def ask_json(model: str, prompt: str) -> dict:
