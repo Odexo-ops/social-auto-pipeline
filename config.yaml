@@ -31,8 +31,8 @@ tts:
   voice: "en_US-lessac-medium"
 
 publish:
-  facebook: true                # Page Reels via Graph API (full auto)
-  youtube: true                 # stays private until your API project passes YouTube's audit
+  facebook: false               # set true after FB_PAGE_ID + FB_PAGE_TOKEN secrets are added
+  youtube: false                # set true after the YOUTUBE_* secrets are added
   youtube_privacy: "public"
-  telegram: true                # sends the finished video + captions to you (for TikTok manual post)
+  telegram: false               # Telegram bot creation is blocked on this account for now
   graph_api_version: "v23.0"
