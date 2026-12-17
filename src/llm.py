@@ -3,6 +3,8 @@ import json
 import re
 import time
 
+import requests
+
 from .common import HTTP, env, log
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -15,7 +17,12 @@ def _call(model: str, prompt: str, retries: int = 4) -> str:
         "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"},
     }
     for attempt in range(retries):
-        r = HTTP.post(API.format(model=model), params={"key": key}, json=body, timeout=90)
+        try:
+            r = HTTP.post(API.format(model=model), params={"key": key}, json=body, timeout=240)
+        except (requests.Timeout, requests.ConnectionError) as e:
+            log.warning("gemini network error (%s), retrying", type(e).__name__)
+            time.sleep(10)
+            continue
         if r.status_code == 429 or r.status_code >= 500:
             wait = 20 * (attempt + 1)  # free tier has low RPM: back off
             log.warning("gemini %s, retrying in %ss", r.status_code, wait)

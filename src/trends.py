@@ -29,9 +29,9 @@ def google_trends(geo: str) -> list[dict]:
                 entry["traffic"] = (child.text or "").strip()
             elif name == "news_item":
                 news = {_local(n.tag).replace("news_item_", ""): (n.text or "").strip() for n in child}
-                entry["news"].append({k: news.get(k, "") for k in ("title", "snippet", "source")})
+                entry["news"].append({k: news.get(k, "")[:220] for k in ("title", "snippet", "source")})
         if entry["term"]:
-            entry["news"] = entry["news"][:3]
+            entry["news"] = entry["news"][:2]
             out.append(entry)
     return out
 
@@ -86,7 +86,7 @@ def collect(cfg: dict) -> dict:
         except Exception as e:  # noqa: BLE001 - best effort
             log.warning("trends: google %s failed: %s", geo, e)
 
-    out: dict = {"google_trends_ranked": _cross_country(by_geo)[:25]}
+    out: dict = {"google_trends_ranked": _cross_country(by_geo)[:18]}
     extra = [("youtube_trending", youtube_trending, (t["youtube_region"], t["youtube_category_id"]))]
     extra += [(f"reddit_{s}", reddit_top, (s,)) for s in t["reddit_subreddits"]]
     for name, fn, args in extra:
