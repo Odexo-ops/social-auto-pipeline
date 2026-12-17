@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "ts": 1797512237,
+    "topic": "Microsoft Dropping Legacy BIOS Support",
+    "results": {
+      "mode": "dry-run (nothing published)"
+    }
+  }
+]
