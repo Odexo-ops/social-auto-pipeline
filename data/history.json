@@ -5,5 +5,12 @@
     "results": {
       "mode": "dry-run (nothing published)"
     }
+  },
+  {
+    "ts": 1797515839,
+    "topic": "world chess",
+    "results": {
+      "mode": "dry-run (nothing published)"
+    }
   }
 ]
