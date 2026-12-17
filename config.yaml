@@ -40,7 +40,7 @@ tts:
 
 publish:
   facebook: true                # Trend Nook Page Reels (FB_PAGE_ID + FB_PAGE_TOKEN secrets)
-  youtube: false                # set true after the YOUTUBE_* secrets are added
+  youtube: true                 # Trend Nook channel; stays private until the API audit is approved
   youtube_privacy: "public"
   telegram: false               # Telegram bot creation is blocked on this account for now
   graph_api_version: "v27.0"   # current version shown in Graph API Explorer (Dec 2026)
