@@ -71,5 +71,12 @@
       "youtube": "ok 6F2LSj8mygk",
       "tiktok": "manual: post the video below with the caption"
     }
+  },
+  {
+    "ts": 1797564140,
+    "topic": "anthropic",
+    "results": {
+      "mode": "dry-run (nothing published)"
+    }
   }
 ]
