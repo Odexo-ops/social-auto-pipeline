@@ -45,6 +45,6 @@ publish:
   facebook: true                # Trend Nook Page Reels (FB_PAGE_ID + FB_PAGE_TOKEN secrets)
   youtube: true                 # Trend Nook channel; stays private until the API audit is approved
   youtube_privacy: "public"
-  tiktok: false                 # via Buffer API (BUFFER_API_KEY secret, TikTok connected in Buffer)
+  tiktok: true                  # via Buffer API (BUFFER_API_KEY secret, @trendnooktv connected in Buffer)
   telegram: false               # Telegram bot creation is blocked on this account for now
   graph_api_version: "v27.0"   # current version shown in Graph API Explorer (Dec 2026)
