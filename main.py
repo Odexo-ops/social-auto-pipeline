@@ -11,6 +11,8 @@ from src.common import WORK, load_config, load_env_file, load_history, log, save
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="make the video but do not publish")
+    ap.add_argument("--only", choices=["all", "facebook", "youtube"], default="all",
+                    help="publish to one platform only (for testing)")
     args = ap.parse_args()
 
     load_env_file()
@@ -35,14 +37,14 @@ def main() -> int:
         results["mode"] = "dry-run (nothing published)"
     else:
         p = cfg["publish"]
-        if p.get("facebook"):
+        if p.get("facebook") and args.only in ("all", "facebook"):
             try:
                 from src.publish import facebook
                 results["facebook"] = "ok " + facebook.post_reel(video, pkg["facebook"]["caption"], p["graph_api_version"])
             except Exception as e:  # keep going so other platforms still post
                 log.error("facebook failed: %s", e)
                 results["facebook"] = f"FAILED: {e}"[:200]
-        if p.get("youtube"):
+        if p.get("youtube") and args.only in ("all", "youtube"):
             try:
                 from src.publish import youtube
                 results["youtube"] = "ok " + youtube.upload(video, pkg["youtube"], p["youtube_privacy"])

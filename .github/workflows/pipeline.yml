@@ -15,6 +15,11 @@ on:
         description: "Make the video but do not publish"
         type: boolean
         default: true
+      only:
+        description: "Publish to"
+        type: choice
+        options: [all, youtube, facebook]
+        default: all
 
 permissions:
   contents: write   # to commit data/history.json (avoids repeating topics)
@@ -68,9 +73,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          ARGS=""
+          ARGS="--only ${{ inputs.only || 'all' }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
-            ARGS="--dry-run"
+            ARGS="$ARGS --dry-run"
           fi
           # Retry once only if the run failed BEFORE publishing (exit 1, e.g. Gemini overloaded).
           # Exit 3 means something was already posted, so re-running would duplicate it.
