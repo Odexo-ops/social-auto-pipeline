@@ -11,7 +11,7 @@ from src.common import WORK, load_config, load_env_file, load_history, log, save
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="make the video but do not publish")
-    ap.add_argument("--only", choices=["all", "facebook", "youtube"], default="all",
+    ap.add_argument("--only", choices=["all", "facebook", "youtube", "tiktok"], default="all",
                     help="publish to one platform only (for testing)")
     args = ap.parse_args()
 
@@ -52,7 +52,13 @@ def main() -> int:
             except Exception as e:
                 log.error("youtube failed: %s", e)
                 results["youtube"] = f"FAILED: {e}"[:200]
-        results["tiktok"] = "manual: post the video below with the caption"
+        if p.get("tiktok") and args.only in ("all", "tiktok"):
+            try:
+                from src.publish import tiktok_buffer
+                results["tiktok"] = "ok " + tiktok_buffer.post(video, pkg["tiktok"]["caption"], pkg["youtube"]["title"].replace(" #Shorts", ""))
+            except Exception as e:
+                log.error("tiktok failed: %s", e)
+                results["tiktok"] = f"FAILED: {e}"[:200]
 
     if cfg["publish"].get("telegram"):
         try:
