@@ -107,7 +107,22 @@ def build(clips: list[Path], voice_wav: Path, timings: list, out_mp4: Path, cfg:
     _run(["ffmpeg", "-y", "-i", str(joined), "-i", str(voice_wav),
           "-vf", f"ass={ass.name}", "-map", "0:v", "-map", "1:a",
           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
-          "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_mp4)],
+          # Loudness-normalise to -14 LUFS (what TikTok/YouTube/Facebook play at) and use
+          # standard 44.1 kHz stereo so every platform processes the audio correctly.
+          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100",
+          "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-ac", "2",
+          "-shortest", "-movflags", "+faststart", str(out_mp4)],
          cwd=work)
     log.info("render: %s (%.1fs)", out_mp4, duration(out_mp4))
+    check_audio(out_mp4)
     return out_mp4
+
+
+def check_audio(video: Path) -> None:
+    """Never publish a silent video: fail the run (before posting) if audio is missing/silent."""
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-vn", "-af", "volumedetect",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"max_volume:\s*(-?[\d.]+) dB", p.stderr)
+    if not m or float(m.group(1)) < -40:
+        raise RuntimeError(f"audio missing or silent in {video.name} (max_volume={m.group(1) if m else 'none'})")
+    log.info("render: audio ok (max %s dB)", m.group(1))
