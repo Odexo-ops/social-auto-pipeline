@@ -113,7 +113,8 @@ Task:
    - Sentence 1 is the HOOK (max 12 words): a surprising fact or question about the
      topic, no greeting, no "in this video".
    - Then: what happened, why people care, what it means / what happens next.
-   - End with one short line: "Follow {cfg['channel']['name']} for more trends."
+   - Keep it tight: no filler, every sentence adds a new fact.
+   - End with one short line: "Follow for more trends."
    - Plain sentences, no emojis, no stage directions, no lists.
 4. "hook_text": 3-6 punchy words for the on-screen title card (ALL CAPS ok).
 5. "footage_queries": 4-6 short English stock-footage search terms matching the script
@@ -150,7 +151,7 @@ Return ONLY JSON with exactly these keys:
             fix = ask_json(cfg["llm"]["model"], f"""Expand this short-video voiceover to about {words} words.
 Keep the same first sentence (hook), keep every fact, add only context that is in these news notes:
 {json.dumps(trends.get('google_trends_ranked', [])[:8], ensure_ascii=False)}
-Keep the last line "Follow {cfg['channel']['name']} for more trends."
+Keep the last line "Follow for more trends."
 Script: {pkg['script']}
 Return ONLY JSON: {{"script": str}}""")
             if len(fix.get("script", "").split()) > len(pkg["script"].split()):

@@ -28,9 +28,10 @@ def main() -> int:
     pkg = llm.make_package(cfg, signals, recent)
     (WORK / "package.json").write_text(json.dumps(pkg, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    wav = tts.synthesize(pkg["script"], cfg["tts"]["voice"], WORK / "voice.wav")
+    wav = WORK / "voice.wav"
+    timings = tts.synthesize(pkg["script"], cfg["tts"], wav)
     clips = visuals.fetch_clips(pkg["footage_queries"], WORK / "clips")
-    video = render.build(clips, wav, pkg["script"], WORK / "final.mp4", cfg, pkg.get("hook_text"))
+    video = render.build(clips, wav, timings, WORK / "final.mp4", cfg, pkg.get("hook_text"))
 
     results: dict[str, str] = {}
     if args.dry_run:

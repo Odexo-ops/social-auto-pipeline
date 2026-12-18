@@ -28,15 +28,18 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  target_seconds: 45            # Shorts/Reels/TikTok length target
-  words_per_minute: 150
+  target_seconds: 35            # 30-40s gets the best completion rate on Shorts/Reels/TikTok
+  words_per_minute: 165         # Kokoro at speed 1.08
 
 llm:
   # Model IDs change often; copy the exact ID from Google AI Studio if this fails.
   model: "gemini-flash-latest"
 
 tts:
-  voice: "en_US-lessac-medium"
+  engine: "kokoro"              # natural open-source voice; falls back to piper
+  voice: "af_heart"             # Kokoro voice (others: am_michael, bf_emma, bm_george)
+  speed: 1.08
+  piper_voice: "en_US-lessac-medium"
 
 publish:
   facebook: true                # Trend Nook Page Reels (FB_PAGE_ID + FB_PAGE_TOKEN secrets)

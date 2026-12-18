@@ -27,12 +27,26 @@ def _ass_time(t: float) -> str:
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
-def write_captions(script: str, total: float, out: Path, w: int, h: int, hook: str | None = None) -> Path:
-    """Short caption chunks (~4 words) timed by word share of the audio length."""
-    words = script.split()
-    chunks = [" ".join(words[i:i + 4]) for i in range(0, len(words), 4)]
-    weights = [len(re.sub(r"\W", "", c)) + 2 for c in chunks]
-    scale = total / sum(weights)
+def _clean(t: str) -> str:
+    return t.upper().replace("{", "(").replace("}", ")")
+
+
+def _groups(timings: list[tuple[str, float, float]], size: int = 3) -> list[list[tuple[str, float, float]]]:
+    """Up to `size` words per caption, breaking early after punctuation."""
+    groups, cur = [], []
+    for wt in timings:
+        cur.append(wt)
+        if len(cur) >= size or wt[0][-1:] in ".,!?;:":
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    return groups
+
+
+def write_captions(timings: list[tuple[str, float, float]], total: float, out: Path, w: int, h: int,
+                   hook: str | None = None) -> Path:
+    """Word-by-word captions: 3-word groups, the word being spoken shown in amber."""
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -40,18 +54,21 @@ PlayResY: {h}
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
-Style: Cap,DejaVu Sans,78,&H00FFFFFF,&H00000000,&H80000000,1,1,6,2,2,60,60,{int(h * 0.30)}
+Style: Cap,DejaVu Sans,86,&H00FFFFFF,&H00000000,&H80000000,1,1,7,3,2,60,60,{int(h * 0.30)}
 Style: Hook,DejaVu Sans,92,&H00FFFFFF,&H006D4DFF,&HFF000000,1,3,18,0,8,70,70,{int(h * 0.12)}
 
 [Events]
 Format: Layer, Start, End, Style, Text
 """
-    t, lines = 0.0, []
-    for c, wgt in zip(chunks, weights):
-        end = t + wgt * scale
-        text = c.upper().replace("{", "(").replace("}", ")")
-        lines.append(f"Dialogue: 0,{_ass_time(t)},{_ass_time(end)},Cap,{text}")
-        t = end
+    lines = []
+    for g in _groups(timings):
+        for i, (word, start, end) in enumerate(g):
+            # stay on screen until the next word starts (no flicker between words)
+            stop = g[i + 1][1] if i + 1 < len(g) else end
+            parts = [("{\\c&H03B7FF&}" + _clean(x) + "{\\c&HFFFFFF&}") if j == i else _clean(x)
+                     for j, (x, _, _) in enumerate(g)]
+            pop = "{\\fscx108\\fscy108}" if i == 0 else ""
+            lines.append(f"Dialogue: 0,{_ass_time(start)},{_ass_time(stop)},Cap,{pop}{' '.join(parts)}")
     if hook:
         # coral box title card for the first ~3s: tells scrollers what the video is about
         hook_txt = hook.upper().replace("{", "(").replace("}", ")")
@@ -60,7 +77,7 @@ Format: Layer, Start, End, Style, Text
     return out
 
 
-def build(clips: list[Path], voice_wav: Path, script: str, out_mp4: Path, cfg: dict,
+def build(clips: list[Path], voice_wav: Path, timings: list, out_mp4: Path, cfg: dict,
           hook: str | None = None) -> Path:
     v = cfg["video"]
     w, h, fps = v["width"], v["height"], v["fps"]
@@ -86,7 +103,7 @@ def build(clips: list[Path], voice_wav: Path, script: str, out_mp4: Path, cfg: d
     _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)])
 
     # 3) captions + voice
-    ass = write_captions(script, total - 0.6, work / "captions.ass", w, h, hook)
+    ass = write_captions(timings, total - 0.6, work / "captions.ass", w, h, hook)
     _run(["ffmpeg", "-y", "-i", str(joined), "-i", str(voice_wav),
           "-vf", f"ass={ass.name}", "-map", "0:v", "-map", "1:a",
           "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
