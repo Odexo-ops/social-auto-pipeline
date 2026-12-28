@@ -2,6 +2,7 @@
 NOTE: until your Google Cloud project passes YouTube's API audit, YouTube locks
 these uploads to private. Apply here: https://support.google.com/youtube/contact/yt_api_form
 """
+from datetime import datetime
 from pathlib import Path
 
 from google.oauth2.credentials import Credentials
@@ -16,7 +17,8 @@ def _plain(text: str) -> str:
     return text.replace("<", "").replace(">", "")
 
 
-def upload(video: Path, meta: dict, privacy: str, category_id: str = "24") -> str:
+def upload(video: Path, meta: dict, privacy: str, category_id: str = "24",
+           when: datetime | None = None) -> str:
     cid = env("YOUTUBE_CLIENT_ID")
     # The client ID is not a secret; logging its shape helps spot a wrong paste.
     log.info("youtube: client id %s...%s (len %d, looks valid: %s)", cid[:6], cid[-27:], len(cid),
@@ -47,6 +49,8 @@ def upload(video: Path, meta: dict, privacy: str, category_id: str = "24") -> st
             "containsSyntheticMedia": False,
         },
     }
+    if when:  # YouTube makes the video public at publishAt; it must be private until then
+        body["status"].update(privacyStatus="private", publishAt=when.strftime("%Y-%m-%dT%H:%M:%SZ"))
     req = yt.videos().insert(part="snippet,status", body=body,
                              media_body=MediaFileUpload(str(video), chunksize=-1, resumable=True))
     resp = None

@@ -7,6 +7,7 @@ Docs: https://developers.buffer.com/guides/hosting-media.html
 """
 import base64
 import time
+from datetime import datetime
 from pathlib import Path
 
 from ..common import HTTP, env, log
@@ -70,11 +71,12 @@ def _upload(key: str, org: str, video: Path) -> str:
 
 
 CREATE = """mutation($input: CreatePostInput!) {
-  createPost(input: $input) { __typename ... on PostActionSuccess { post { id } } }
+  createPost(input: $input) { __typename ... on PostActionSuccess { post { id } }
+    ... on MutationError { message } }
 }"""
 
 
-def post(video: Path, caption: str, title: str) -> str:
+def post(video: Path, caption: str, title: str, when: datetime | None = None) -> str:
     key = env("BUFFER_API_KEY")
     org, channel = _org_and_channel(key)
     asset_id = _upload(key, org, video)
@@ -86,6 +88,8 @@ def post(video: Path, caption: str, title: str) -> str:
         "needsApproval": False,
         "assets": [{"video": {"id": asset_id, "metadata": {"thumbnailOffset": 1000}}}],
     }
+    if when:
+        base.update(mode="customScheduled", dueAt=when.strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     # Disclose AI involvement (AI voice/script) as TikTok asks; retry without if the field is rejected.
     attempts = [dict(base, metadata={"tiktok": {"title": title[:90], "isAiGenerated": True}}), base]
     last = None
@@ -94,7 +98,7 @@ def post(video: Path, caption: str, title: str) -> str:
             res = _gql(key, CREATE, {"input": inp})["createPost"]
             if res.get("__typename") == "PostActionSuccess":
                 pid = res["post"]["id"]
-                log.info("tiktok(buffer): post created %s", pid)
+                log.info("tiktok(buffer): post created %s (%s)", pid, when or "now")
                 return pid
             last = res
         except RuntimeError as e:

@@ -6,6 +6,7 @@ import shutil
 import time
 
 from src import llm, tts
+from src.schedule import publish_time
 from src.common import WORK, SkipRun, load_config, load_env_file, load_history, log, save_history
 
 
@@ -54,10 +55,12 @@ def main() -> int:
         results["mode"] = "dry-run (nothing published)"
     else:
         p = cfg["publish"]
+        when = publish_time(os.environ.get("SLOT", ""), p.get("timezone", "Europe/London"))
+        log.info("publish time: %s", when.isoformat() if when else "now")
         if p.get("facebook") and args.only in ("all", "facebook"):
             try:
                 from src.publish import facebook
-                results["facebook"] = "ok " + facebook.post_reel(video, pkg["facebook"]["caption"], p["graph_api_version"])
+                results["facebook"] = "ok " + facebook.post_reel(video, pkg["facebook"]["caption"], p["graph_api_version"], when)
             except Exception as e:  # keep going so other platforms still post
                 log.error("facebook failed: %s", e)
                 results["facebook"] = f"FAILED: {e}"[:200]
@@ -65,14 +68,14 @@ def main() -> int:
             try:
                 from src.publish import youtube
                 results["youtube"] = "ok " + youtube.upload(video, pkg["youtube"], p["youtube_privacy"],
-                                                          str(p.get("youtube_category_id", "24")))
+                                                          str(p.get("youtube_category_id", "24")), when)
             except Exception as e:
                 log.error("youtube failed: %s", e)
                 results["youtube"] = f"FAILED: {e}"[:200]
         if p.get("tiktok") and args.only in ("all", "tiktok"):
             try:
                 from src.publish import tiktok_buffer
-                results["tiktok"] = "ok " + tiktok_buffer.post(video, pkg["tiktok"]["caption"], pkg["youtube"]["title"].replace(" #Shorts", ""))
+                results["tiktok"] = "ok " + tiktok_buffer.post(video, pkg["tiktok"]["caption"], pkg["youtube"]["title"].replace(" #Shorts", ""), when)
             except Exception as e:
                 log.error("tiktok failed: %s", e)
                 results["tiktok"] = f"FAILED: {e}"[:200]

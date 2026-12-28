@@ -11,7 +11,8 @@ British soap headlines (publishers' RSS feeds + Google Trends GB)
   -> YouTube + Facebook Reel + TikTok (through Buffer)
 ```
 
-Runs twice a day. If no story passes the checks, that slot is skipped. Stories about real
+Publishes at 12:00 and 18:00 UK time. Videos are made hours earlier because GitHub starts
+scheduled runs late. If no story passes the checks, that slot is skipped. Stories about real
 people need two sources. Topic history is in `data/history.json`; once 6 videos are at least
 3 days old, their YouTube views steer the choice of new stories.
 
