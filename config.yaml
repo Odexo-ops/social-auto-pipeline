@@ -1,5 +1,23 @@
 # Edit this file to change what the pipeline makes. No code changes needed.
 
+# soaps  = British soap news for one returning audience, with drawn cards
+# trends = the old format: any trending topic over stock footage
+mode: "soaps"
+
+soaps:
+  series: "Soap news in 20 seconds"    # shown on every video
+  shows: ["Coronation Street", "EastEnders", "Emmerdale", "Hollyoaks"]
+  max_age_hours: 36
+  # Publishers' public RSS feeds. A broken feed is skipped with a warning in the Actions log.
+  feeds:
+    - {source: "Digital Spy", url: "https://www.digitalspy.com/rss/soaps.xml"}
+    - {source: "Metro", url: "https://metro.co.uk/tv-soaps/feed/"}
+    - {source: "Mirror", url: "https://www.mirror.co.uk/3am/?service=rss"}
+    - {source: "BBC News", url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"}
+  avoid: ["real deaths, illness or tragedies", "crime or court allegations about real people",
+          "actors' private lives unless they announced it themselves", "anything about real children",
+          "unconfirmed rumours stated as fact"]
+
 channel:
   name: "Trend Nook"
 
@@ -28,7 +46,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  target_seconds: 35            # 30-40s gets the best completion rate on Shorts/Reels/TikTok
+  target_seconds: 20            # shorter than before: views averaged about 8 seconds
   words_per_minute: 165         # Kokoro at speed 1.08
 
 llm:
@@ -37,7 +55,7 @@ llm:
 
 tts:
   engine: "kokoro"              # natural open-source voice; falls back to piper
-  voice: "af_heart"             # Kokoro voice (others: am_michael, bf_emma, bm_george)
+  voice: "bf_emma"              # British voice (others: bm_george, af_heart, am_michael)
   speed: 1.08
   piper_voice: "en_US-lessac-medium"
 
@@ -45,6 +63,7 @@ publish:
   facebook: true                # Trend Nook Page Reels (FB_PAGE_ID + FB_PAGE_TOKEN secrets)
   youtube: true                 # Trend Nook channel; stays private until the API audit is approved
   youtube_privacy: "public"
+  youtube_category_id: "24"     # 24 = Entertainment
   tiktok: true                  # via Buffer API (BUFFER_API_KEY secret, @trendnooktv connected in Buffer)
   telegram: false               # Telegram bot creation is blocked on this account for now
   graph_api_version: "v27.0"   # current version shown in Graph API Explorer (Dec 2026)

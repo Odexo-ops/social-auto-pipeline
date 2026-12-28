@@ -3,16 +3,23 @@
 Free, automatic short-video pipeline that runs on GitHub Actions:
 
 ```
-trends (Google Trends, YouTube trending, Reddit)
-  -> Gemini picks a topic + writes an original script + titles/hashtags
-  -> Piper TTS voiceover (offline, free)
-  -> Pixabay stock clips (free)
-  -> ffmpeg: 1080x1920 video with burned-in captions
-  -> Facebook Page Reel (auto) + YouTube (auto) + Telegram (video + TikTok caption)
+British soap headlines (publishers' RSS feeds + Google Trends GB)
+  -> Gemini picks one story and writes 3-4 scenes from those headlines only
+  -> checks: sources, length, then a second Gemini call looks for unsupported claims
+  -> Kokoro TTS voiceover (offline, free)
+  -> 1080x1920 video: drawn cards, captions, closing vote (no TV clips or cast photos)
+  -> YouTube + Facebook Reel + TikTok (through Buffer)
 ```
 
-Runs 3 times a day (see `.github/workflows/pipeline.yml`). Topic history is
-committed to `data/history.json` so topics are not repeated.
+Runs twice a day. If no story passes the checks, that slot is skipped. Stories about real
+people need two sources. Topic history is in `data/history.json`; once 6 videos are at least
+3 days old, their YouTube views steer the choice of new stories.
+
+**Add your own view:** Actions -> auto-post -> Run workflow -> fill in *opinion*. It is read
+out before the closing question and labelled OPINION. The story is still chosen automatically,
+so keep it general, or do a dry run first to see what is in the news.
+
+`mode: trends` in `config.yaml` brings back the old format. Tests: `pip install pytest && python -m pytest -q`.
 
 ## Status of each platform (honest)
 
@@ -59,5 +66,5 @@ again with dry run unticked. After that the schedule runs by itself.
 
 ## Change niche / times
 
-- Niche, sources, length, voice: `config.yaml`
+- Mode, shows, feeds, length, voice: `config.yaml`
 - Times: `cron` lines in `.github/workflows/pipeline.yml` (UTC)

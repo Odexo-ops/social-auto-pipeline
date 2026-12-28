@@ -18,6 +18,10 @@ HTTP = requests.Session()
 HTTP.headers["User-Agent"] = "social-auto-pipeline/1.0 (+github actions)"
 
 
+class SkipRun(RuntimeError):
+    """Nothing good enough to publish this time. Not a failure."""
+
+
 def load_config() -> dict:
     with open(ROOT / "config.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)
