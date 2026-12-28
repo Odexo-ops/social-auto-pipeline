@@ -49,7 +49,7 @@ def test_unsupported_claim_is_sent_back_then_accepted(monkeypatch):
 
 
 def test_skips_when_nothing_passes(monkeypatch):
-    fake(monkeypatch, [GOOD, {"unsupported": ["x"]}] * 3)
+    fake(monkeypatch, [GOOD, {"unsupported": ["x"]}] * 6)
     with pytest.raises(SkipRun):
         soaps.make(load_config(), [], [], {})
 
@@ -61,6 +61,12 @@ def test_skips_when_nothing_passes(monkeypatch):
 def test_bad_packages_are_rejected(change, message):
     assert soaps.problems(GOOD, ITEMS) == []
     assert message in " ".join(soaps.problems({**GOOD, **change}, ITEMS))
+
+
+def test_missing_caption_is_filled():
+    pkg = {k: v for k, v in GOOD.items() if k != "tiktok"}
+    soaps.fill_captions(pkg)
+    assert soaps.problems(pkg, ITEMS) == [] and "#Emmerdale" in pkg["tiktok"]["caption"]
 
 
 def test_stats_need_enough_videos(monkeypatch):

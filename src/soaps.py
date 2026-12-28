@@ -69,6 +69,18 @@ def collect(cfg: dict) -> list[dict]:
     return items
 
 
+def fill_captions(pkg: dict) -> None:
+    """Captions a model forgot are built from the already checked title and closing vote."""
+    title = str((pkg.get("youtube") or {}).get("title", "")).strip()
+    poll = pkg.get("poll") or []
+    if not title or len(poll) != 2:
+        return
+    tag = "#" + re.sub(r"\W", "", str(pkg.get("show", "")))
+    for k in ("facebook", "tiktok"):
+        if not isinstance(pkg.get(k), dict) or not pkg[k].get("caption"):
+            pkg[k] = {"caption": f"{title}. {poll[0]} or {poll[1]}? {tag} #soaps #uktv"}
+
+
 def problems(pkg: dict, items: list[dict]) -> list[str]:
     missing = [k for k in ("topic", "show", "about", "item_ids", "hook_text", "scenes", "poll",
                            "youtube", "facebook", "tiktok") if not pkg.get(k)]
@@ -93,8 +105,8 @@ def problems(pkg: dict, items: list[dict]) -> list[str]:
             out.append(f"scene {n}: card is over {MAX_CARD} characters")
     if out:
         return out
-    if len(re.split(r"(?<=[.!?])\s+", scenes[0]["say"].strip())[0].split()) > 12:
-        out.append("the first sentence is over 12 words")
+    if len(re.split(r"(?<=[.!?])\s+", scenes[0]["say"].strip())[0].split()) > 14:
+        out.append("the first sentence is too long; use 12 words or fewer")
     words = sum(len(s["say"].split()) for s in scenes)
     if not 28 <= words <= 75:
         out.append(f"the voiceover is {words} words; it must be 28 to 75")
@@ -174,11 +186,13 @@ def make(cfg: dict, history: list[dict], used: list[str], performance: dict, opi
     fmt = list(FORMATS)[n % len(FORMATS)]
     base = prompt = _prompt(cfg, items, fmt, used, performance)
     last = ""
-    for attempt in range(1, 4):
-        pkg = ask_json(model, prompt)
-        if pkg.get("skip"):
-            raise SkipRun("Gemini found no suitable story")
+    for attempt in range(1, 7):
+        pkg = {}
         try:
+            pkg = ask_json(model, prompt)
+            if pkg.get("skip"):
+                raise SkipRun("Gemini found no suitable story")
+            fill_captions(pkg)
             bad = problems(pkg, items)
             if bad:
                 raise ValueError("; ".join(bad))

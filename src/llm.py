@@ -88,7 +88,12 @@ def clean_hashtags(text: str) -> str:
 def ask_json(model: str, prompt: str) -> dict:
     text = _call(model, prompt)
     text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
-    return json.loads(text)
+    data = json.loads(text)
+    if isinstance(data, list) and data and isinstance(data[0], dict):
+        data = data[0]  # smaller models sometimes wrap the object in a list
+    if not isinstance(data, dict):
+        raise ValueError("the model did not return a JSON object")
+    return data
 
 
 def make_package(cfg: dict, trends: dict[str, list[str]], recent_topics: list[str]) -> dict:
