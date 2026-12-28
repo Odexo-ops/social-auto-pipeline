@@ -1,10 +1,11 @@
 """Publish a Reel to a Facebook Page (Graph API, resumable upload)."""
+from datetime import datetime
 from pathlib import Path
 
 from ..common import HTTP, env, log
 
 
-def post_reel(video: Path, caption: str, api_version: str) -> str:
+def post_reel(video: Path, caption: str, api_version: str, when: datetime | None = None) -> str:
     page_id, token = env("FB_PAGE_ID"), env("FB_PAGE_TOKEN")
     base = f"https://graph.facebook.com/{api_version}/{page_id}/video_reels"
 
@@ -20,9 +21,17 @@ def post_reel(video: Path, caption: str, api_version: str) -> str:
     )
     up.raise_for_status()
 
-    fin = HTTP.post(base, data={"upload_phase": "finish", "video_id": video_id,
-                                "video_state": "PUBLISHED", "description": caption,
-                                "access_token": token}, timeout=120)
+    finish = {"upload_phase": "finish", "video_id": video_id, "description": caption, "access_token": token}
+    if when:
+        fin = HTTP.post(base, data={**finish, "video_state": "SCHEDULED",
+                                    "scheduled_publish_time": int(when.timestamp())}, timeout=120)
+        if fin.ok:
+            log.info("facebook: reel scheduled for %s, video_id=%s", when, video_id)
+            return video_id
+        if fin.status_code >= 500:
+            fin.raise_for_status()  # unclear whether it was accepted; do not risk a double post
+        log.warning("facebook refused the schedule (%s), publishing now: %s", fin.status_code, fin.text[:300])
+    fin = HTTP.post(base, data={**finish, "video_state": "PUBLISHED"}, timeout=120)
     fin.raise_for_status()
     log.info("facebook: reel published, video_id=%s", video_id)
     return video_id

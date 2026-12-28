@@ -2,10 +2,10 @@ name: auto-post
 
 on:
   schedule:
-    # Times are UTC, chosen for UK soap fans (UK is UTC in winter, UTC+1 in summer):
-    # 12:07 UTC = lunchtime (17:37 Sri Lanka), 17:37 UTC = before the evening episodes (23:07 Sri Lanka)
-    - cron: "7 12 * * *"
-    - cron: "37 17 * * *"
+    # GitHub starts these 2.5 to 7 hours late, so they run early and the platforms
+    # publish at the exact slot (UK time, see SLOT below).
+    - cron: "37 2 * * *"    # makes the 12:00 UK video (17:30 Sri Lanka in winter, 16:30 in summer)
+    - cron: "37 8 * * *"    # makes the 18:00 UK video (23:30 Sri Lanka in winter, 22:30 in summer)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,6 +17,11 @@ on:
         type: choice
         options: [all, youtube, facebook, tiktok]
         default: all
+      slot:
+        description: "Go public at (UK time)"
+        type: choice
+        options: [now, "12:00", "18:00"]
+        default: now
       opinion:
         description: "Your own take, 1-2 sentences (optional, read out in the video)"
         type: string
@@ -78,6 +83,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           OPINION: ${{ inputs.opinion }}
+          SLOT: ${{ inputs.slot || (github.event.schedule == '37 2 * * *' && '12:00') || '18:00' }}
         run: |
           ARGS="--only ${{ inputs.only || 'all' }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then

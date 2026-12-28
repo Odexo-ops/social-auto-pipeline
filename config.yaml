@@ -60,6 +60,7 @@ tts:
   piper_voice: "en_US-lessac-medium"
 
 publish:
+  timezone: "Europe/London"     # slot times in .github/workflows/pipeline.yml are in this zone
   facebook: true                # Trend Nook Page Reels (FB_PAGE_ID + FB_PAGE_TOKEN secrets)
   youtube: true                 # Trend Nook channel; stays private until the API audit is approved
   youtube_privacy: "public"
