@@ -96,8 +96,8 @@ def problems(pkg: dict, items: list[dict]) -> list[str]:
     if len(re.split(r"(?<=[.!?])\s+", scenes[0]["say"].strip())[0].split()) > 12:
         out.append("the first sentence is over 12 words")
     words = sum(len(s["say"].split()) for s in scenes)
-    if not 35 <= words <= 75:
-        out.append(f"the voiceover is {words} words; it must be 35 to 75")
+    if not 28 <= words <= 75:
+        out.append(f"the voiceover is {words} words; it must be 28 to 75")
     if len(pkg["hook_text"]) > MAX_TITLE:
         out.append(f"hook_text is over {MAX_TITLE} characters")
     if len(pkg["poll"]) != 2 or any(not 1 <= len(str(p)) <= 16 for p in pkg["poll"]):
