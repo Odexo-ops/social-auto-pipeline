@@ -45,10 +45,12 @@ def _kokoro(text: str, cfg: dict, out_wav: Path):
     from kokoro_onnx import Kokoro
 
     k = Kokoro(str(VOICES / "kokoro-v1.0.onnx"), str(VOICES / "voices-v1.0.bin"))
+    voice = cfg.get("voice", "af_heart")
+    lang = "en-gb" if voice.startswith("b") else "en-us"  # bf_/bm_ are British voices
     gap = 0.12
     chunks, timings, t, sr = [], [], 0.0, 24000
     for s in _sentences(text):
-        audio, sr = k.create(s, voice=cfg.get("voice", "af_heart"), speed=cfg.get("speed", 1.08), lang="en-us")
+        audio, sr = k.create(s, voice=voice, speed=cfg.get("speed", 1.08), lang=lang)
         # trim leading/trailing near-silence so captions line up with speech
         idx = np.where(np.abs(audio) > 0.01)[0]
         if len(idx):

@@ -2,13 +2,10 @@ name: auto-post
 
 on:
   schedule:
-    # Times are UTC, chosen for the US/UK/Canada/Australia audience:
-    # 12:07 UTC = 7am New York / 12pm London      (17:37 Sri Lanka)
-    # 17:07 UTC = 12pm New York / 5pm London      (22:37 Sri Lanka)
-    # 23:07 UTC = 6pm New York / 10am Sydney      (04:37 Sri Lanka)
+    # Times are UTC, chosen for UK soap fans (UK is UTC in winter, UTC+1 in summer):
+    # 12:07 UTC = lunchtime (17:37 Sri Lanka), 17:37 UTC = before the evening episodes (23:07 Sri Lanka)
     - cron: "7 12 * * *"
-    - cron: "7 17 * * *"
-    - cron: "7 23 * * *"
+    - cron: "37 17 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -20,6 +17,10 @@ on:
         type: choice
         options: [all, youtube, facebook, tiktok]
         default: all
+      opinion:
+        description: "Your own take, 1-2 sentences (optional, read out in the video)"
+        type: string
+        default: ""
 
 permissions:
   contents: write   # to commit data/history.json (avoids repeating topics)
@@ -76,6 +77,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          OPINION: ${{ inputs.opinion }}
         run: |
           ARGS="--only ${{ inputs.only || 'all' }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then

@@ -11,7 +11,12 @@ from googleapiclient.http import MediaFileUpload
 from ..common import env, log
 
 
-def upload(video: Path, meta: dict, privacy: str) -> str:
+def _plain(text: str) -> str:
+    """YouTube rejects uploads whose title or description contains angle brackets."""
+    return text.replace("<", "").replace(">", "")
+
+
+def upload(video: Path, meta: dict, privacy: str, category_id: str = "24") -> str:
     cid = env("YOUTUBE_CLIENT_ID")
     # The client ID is not a secret; logging its shape helps spot a wrong paste.
     log.info("youtube: client id %s...%s (len %d, looks valid: %s)", cid[:6], cid[-27:], len(cid),
@@ -27,10 +32,10 @@ def upload(video: Path, meta: dict, privacy: str) -> str:
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     body = {
         "snippet": {
-            "title": meta["title"][:100],
-            "description": meta.get("description", ""),
+            "title": _plain(meta["title"])[:100],
+            "description": _plain(meta.get("description", "")),
             "tags": meta.get("tags", [])[:15],
-            "categoryId": "24",  # 24 = Entertainment (fits mixed trending topics)
+            "categoryId": category_id,  # 24 = Entertainment, 28 = Science & Technology
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en",
         },

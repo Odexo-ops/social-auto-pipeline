@@ -8,15 +8,16 @@ import requests
 from .common import HTTP, env, log
 
 API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+_working: str | None = None  # model that last answered; tried first so one slow model cannot stall a run
 
 
 def _try_model(model: str, body: dict, key: str, retries: int) -> str | None:
     for attempt in range(retries):
         try:
-            r = HTTP.post(API.format(model=model), params={"key": key}, json=body, timeout=240)
+            r = HTTP.post(API.format(model=model), params={"key": key}, json=body, timeout=90)
         except (requests.Timeout, requests.ConnectionError) as e:
             log.warning("gemini %s network error (%s), retrying", model, type(e).__name__)
-            time.sleep(10)
+            time.sleep(5)
             continue
         if r.status_code in (404, 400):
             log.warning("gemini %s unavailable (%s): %s", model, r.status_code, r.text[:200])
@@ -55,13 +56,17 @@ def _call(model: str, prompt: str) -> str:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"},
     }
-    text = _try_model(model, body, key, retries=3)
+    global _working
+    first = _working or model
+    text = _try_model(first, body, key, retries=2)
     if text is not None:
+        _working = first
         return text
-    for alt in dict.fromkeys(_fallback_models(key, model)):
+    for alt in dict.fromkeys(m for m in [model, *_fallback_models(key, model)] if m != first):
         log.info("gemini: trying fallback model %s", alt)
-        text = _try_model(alt, body, key, retries=2)
+        text = _try_model(alt, body, key, retries=1)
         if text is not None:
+            _working = alt
             return text
     raise RuntimeError("Gemini failed on all models (overloaded or quota used up)")
 
@@ -83,7 +88,12 @@ def clean_hashtags(text: str) -> str:
 def ask_json(model: str, prompt: str) -> dict:
     text = _call(model, prompt)
     text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
-    return json.loads(text)
+    data = json.loads(text)
+    if isinstance(data, list) and data and isinstance(data[0], dict):
+        data = data[0]  # smaller models sometimes wrap the object in a list
+    if not isinstance(data, dict):
+        raise ValueError("the model did not return a JSON object")
+    return data
 
 
 def make_package(cfg: dict, trends: dict[str, list[str]], recent_topics: list[str]) -> dict:
