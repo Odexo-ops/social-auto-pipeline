@@ -1,0 +1,430 @@
+{
+  "title_card": "Max Branning Gun Showdown",
+  "intro": {
+    "say": "Max Branning faces a explosive gun showdown on EastEnders! Plus, Belle is trapped by Tom King in Emmerdale, and Fiz gets a brutal framing in Coronation Street. Welcome to Soap Catch-Up."
+  },
+  "segments": [
+    {
+      "show": "EastEnders",
+      "stories": [
+        {
+          "pick": 0,
+          "headline": "Max Branning Gun Showdown and Pregnant Woman Mystery",
+          "scenes": [
+            {
+              "say": "We have finally caught up with the New Year Day flashforward episode from last year, and one of the biggest mysteries has been solved on EastEnders. The pregnant woman in Max Branning's bed is someone we actually know. As Max prepares to marry Linda Carter, a massive takedown is being planned by the residents of the Square.",
+              "visual": {
+                "type": "headline",
+                "text": "Max Branning Gun Showdown Solved",
+                "kicker": "TWIST"
+              }
+            },
+            {
+              "say": "Ravi Gulati was working with multiple people to make it look like Max is attempting to murder Cindy Beale. But a wrench was thrown into the scheme when Priya Nandra-Hart showed up. Priya slapped Ravi twice for his children, and later demanded to know what he was up to. Ravi told her about the gun he placed in Max's flat.",
+              "visual": {
+                "type": "name",
+                "name": "Priya Nandra-Hart",
+                "role": "CHARACTER",
+                "line": "Confronts Ravi over the baby and the gun plan."
+              }
+            },
+            {
+              "say": "Priya sped over to try to retrieve the gun, and also had a confrontation with Max about the baby while Janine Butcher hid in another room. Priya asked to stay the night because she could not face seeing Ravi again. They agreed to share the bed with no funny business. So Priya is the pregnant woman in Max's bed, and he was not being unfaithful.",
+              "visual": {
+                "type": "points",
+                "title": "Flat Secrets",
+                "items": [
+                  "Priya retrieves the hidden gun",
+                  "Janine hides in the spare room",
+                  "A platonic night in Max's bed"
+                ]
+              }
+            },
+            {
+              "say": "Speaking of the unexpected comebacks, Janine Butcher arrived in the Square to speak to Max in secret. She revealed that questions are being asked after her dead body scam, so she needed to hide out in his spare room. Meanwhile, Priya had disposed of the gun in a local bin, which a drunk Lee Carter later tripped over.",
+              "visual": {
+                "type": "name",
+                "name": "Janine Butcher",
+                "role": "CHARACTER",
+                "line": "Returns to hide out from her Mick Carter scam."
+              }
+            },
+            {
+              "say": "As the New Year was rung in, a mystery assailant picked up the weapon in full view of everyone. Reports note that Aaron Thiara is leaving EastEnders after four years as Ravi Gulati. Will his departure be peaceful, or something much more sinister?",
+              "visual": {
+                "type": "stat",
+                "value": "4 Years",
+                "label": "Aaron Thiara's time as Ravi Gulati"
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy",
+            "Metro"
+          ],
+          "about": "storyline"
+        },
+        {
+          "pick": 3,
+          "headline": "Ned Hawkins Caught Out as Nicola Investigates Beth",
+          "scenes": [
+            {
+              "say": "Over on the Square, a deadly kickoff to twenty twenty-seven is brewing. Nicola Mitchell's spider senses were left tingling after overhearing her brother-in-law Ned Hawkins on the phone talking to someone named Beth. There is no love lost between them since Ned told the family about Nicola's role in their dad Cliff's supposed demise.",
+              "visual": {
+                "type": "headline",
+                "text": "Ned Hawkins Caught Out",
+                "kicker": "SPOILER"
+              }
+            },
+            {
+              "say": "Nicola agreed to help Ravi Gulati get a gun to frame Max if Ravi assists her in finding out who Beth is. But sources reveal that Beth is a carer who has a hand in looking after Cliff Hawkins, who is actually still alive. Ned has been keeping the fact that Cliff is alive a secret from the family for twenty years.",
+              "visual": {
+                "type": "points",
+                "title": "The Cliff Secret",
+                "items": [
+                  "Cliff is actually still alive",
+                  "Beth is his care facility worker",
+                  "Ned kept the truth hidden"
+                ]
+              }
+            },
+            {
+              "say": "With Nicola investigating Beth's identity, fans are speculating whether Ned might be the mystery person who picked up the gun to protect his secret. Could Ned be planning to eliminate Ravi? Who do you think picked up the weapon from the bin?",
+              "visual": {
+                "type": "name",
+                "name": "Ned Hawkins",
+                "role": "CHARACTER",
+                "line": "Hiding the truth about Cliff for twenty years."
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy",
+            "Metro"
+          ],
+          "about": "storyline"
+        },
+        {
+          "pick": 8,
+          "headline": "Callum and Elaine Announce Futures as Exits Loom",
+          "scenes": [
+            {
+              "say": "EastEnders has also confirmed the futures of Callum Highway and Elaine Peacock ahead of Linda and Johnny Carter's exits. After Linda vowed to ruin her wedding to Max and move to Dover where the rest of the Carters are relocating, Johnny insisted he could maintain a long-distance relationship with Callum.",
+              "visual": {
+                "type": "headline",
+                "text": "Callum and Elaine Futures Confirmed",
+                "kicker": "EXITS"
+              }
+            },
+            {
+              "say": "Callum assured Johnny that he was doing the right thing by supporting his family, noting that long-distance relationships are a thing and Dover is not that far. Meanwhile, Elaine initially revealed she would put Peacock Palace on the market to buy another B and B in Dover.",
+              "visual": {
+                "type": "quote",
+                "text": "Long-distance relationships, they are a thing.",
+                "by": "Callum Highway"
+              }
+            },
+            {
+              "say": "However, after Linda reminded her mum that she had already worked hard to build a life in Walford, Elaine agreed to stay put on the Square. Will the Carters be able to ride off into the sunset without any further drama?",
+              "visual": {
+                "type": "name",
+                "name": "Elaine Peacock",
+                "role": "CHARACTER",
+                "line": "Decides to stay put on the Square."
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy"
+          ],
+          "about": "storyline"
+        }
+      ]
+    },
+    {
+      "show": "Emmerdale",
+      "stories": [
+        {
+          "pick": 1,
+          "headline": "Belle Trapped and Attacks Tom King in Horror Twist",
+          "scenes": [
+            {
+              "say": "In Emmerdale, the New Year gets off to a grim start for Belle Dingle. The police recently paid sinister Tom King a visit after discovering he might be using AI software to replicate Belle's voice. Tom hid a secret laptop, but Belle went to his cottage and hunted through his belongings to find tangible evidence of his stalking campaign.",
+              "visual": {
+                "type": "headline",
+                "text": "Belle Trapped by Tom King",
+                "kicker": "TWIST"
+              }
+            },
+            {
+              "say": "When Tom arrived home unexpectedly, Belle hid in his closet and was horrified to find he knew she was there all along. In a terrifying turn of events, Belle is ordered to a remote church where Tom has tied up Charles Anderson. Tom produces a wedding dress and announces they are remarrying.",
+              "visual": {
+                "type": "points",
+                "title": "Church Terror",
+                "items": [
+                  "Charles Anderson held hostage",
+                  "Seven deadly sins painted on walls",
+                  "Tom forces a second wedding"
+                ]
+              }
+            },
+            {
+              "say": "Actor Eden Taylor-Draper teased that the situation is the worst she has ever filmed, warning that everybody might not walk out alive as a fire breaks out. Later, Belle makes a run for it through the woods, but Tom catches her and a violent struggle ensues.",
+              "visual": {
+                "type": "name",
+                "name": "Eden Taylor-Draper",
+                "role": "ACTOR",
+                "line": "Teases that everybody might not survive the church fire."
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy",
+            "Metro"
+          ],
+          "about": "storyline"
+        },
+        {
+          "pick": 6,
+          "headline": "Kim Tate Secret Exposed and Graham Phone Call Explained",
+          "scenes": [
+            {
+              "say": "Over in Emmerdale, Graham Foster has finally figured out that Kim Tate is lying to him about who Thea Ramsden's father is. Kim had been claiming Steve Marchant is the dad, but Sam Dingle mentioned that Steve always shot blanks, allowing Graham to put two and two together.",
+              "visual": {
+                "type": "headline",
+                "text": "Kim Tate Secret Exposed",
+                "kicker": "SPOILER"
+              }
+            },
+            {
+              "say": "The audience knows Graham is actually Thea's father, and he attempts to kill Kim with a piece of poisoned pate during a picnic. Claire King, who plays Kim, explained that her character kept the secret hidden because she was on the run with Jamie and scared of losing Graham.",
+              "visual": {
+                "type": "name",
+                "name": "Claire King",
+                "role": "ACTOR",
+                "line": "Explains Kim was scared of losing Graham."
+              }
+            },
+            {
+              "say": "Andrew Scarborough, who plays Graham, also cleared up confusion over a suspicious phone call he made months ago while messing with Kim's pain medication. Scarborough confirmed that the phone call was never intended to develop into anything major, simply representing someone who gave him drugs.",
+              "visual": {
+                "type": "stat",
+                "value": "8 Months",
+                "label": "Wait to clear up the Graham phone call mystery"
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy"
+          ],
+          "about": "storyline"
+        },
+        {
+          "pick": 7,
+          "headline": "Ruby Shares Major Caleb Decision After Cheating Row",
+          "scenes": [
+            {
+              "say": "Emmerdale also aired Ruby Miligan's major decision after the whole Woolpack learned that Caleb had cheated on her with Sadie King. After spending the night on Chas Dingle's spare bed, Caleb returned home to a frosty reception from Ruby.",
+              "visual": {
+                "type": "headline",
+                "text": "Ruby's Major Caleb Decision",
+                "kicker": "DRAMA"
+              }
+            },
+            {
+              "say": "Caleb asked if she had contacted her solicitor, and Ruby revealed she has chosen not to start divorce proceedings, at least for now. She reflected on thirty years of marriage, wondering if it is time to give up and see if she can be happy on her own.",
+              "visual": {
+                "type": "timeline",
+                "steps": [
+                  "Caleb admits cheating",
+                  "Ruby considers divorce",
+                  "Decides against it for now"
+                ]
+              }
+            },
+            {
+              "say": "Eventually, Caleb convinced her to give him one last chance and promised not to let her down again, presenting her with an old photo as a symbol of a fresh start. Do you think Caleb deserves another chance after all this time?",
+              "visual": {
+                "type": "quote",
+                "text": "Sometimes you need to know when to accept defeat.",
+                "by": "Ruby Miligan"
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy"
+          ],
+          "about": "storyline"
+        }
+      ]
+    },
+    {
+      "show": "Coronation Street",
+      "stories": [
+        {
+          "pick": 2,
+          "headline": "Ross and Fiz Feud Leads to Sepsis Child Health Crisis",
+          "scenes": [
+            {
+              "say": "On Coronation Street, prison guard Ross Wilkes goes too far once again in his mission to discredit Fiz Dobbs by making it look like she has an alcohol problem. During a New Year gathering at the Rovers, evil Ross spiked Fiz's unattended drink with vodka while she was doing karaoke.",
+              "visual": {
+                "type": "headline",
+                "text": "Ross Spikes Fiz's Drink",
+                "kicker": "TWIST"
+              }
+            },
+            {
+              "say": "Later, Ross placed alcohol-free bottles of bubbly on the table for Dry January. When Gemma and Chesney arrived, they suggested trying it, and Fiz, Gemma and Chesney all agreed the fizz made them feel woozy.",
+              "visual": {
+                "type": "name",
+                "name": "Ross Wilkes",
+                "role": "CHARACTER",
+                "line": "Spikes Fiz's drink to ruin her reputation."
+              }
+            },
+            {
+              "say": "Fiz climbed into her car, started the engine, and accidentally reversed into Will Driscoll, knocking him over. Maggie noticed alcohol on Fiz's breath. At the hospital, devastation struck when doctors revealed Will needs major leg surgery that could permanently end his sporting dreams.",
+              "visual": {
+                "type": "stat",
+                "value": "Major Surgery",
+                "label": "Required for Will after car accident"
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy",
+            "Metro"
+          ],
+          "about": "storyline"
+        },
+        {
+          "pick": 4,
+          "headline": "Daniel Osbourne Mystery Girlfriend Revealed in Shocking Twist",
+          "scenes": [
+            {
+              "say": "Coronation Street's Daniel Osbourne leaves Adam Barlow reeling after announcing that he has a new girlfriend, though he remains completely secretive about his mystery woman. After a disastrous few months dating Megan Walsh before her conviction for grooming underage Will Driscoll, Daniel is ready to put his heart on the line again.",
+              "visual": {
+                "type": "headline",
+                "text": "Daniel's Mystery Girlfriend",
+                "kicker": "ROMANCE"
+              }
+            },
+            {
+              "say": "Actor Rob Mallard noted that Daniel suffered heavy hard knocks over the last two years, driving panic and pushing him toward destructive coping mechanisms. In recent weeks, Daniel has been corresponding with Jodie Ramsey as she tried to make amends for online trolling.",
+              "visual": {
+                "type": "name",
+                "name": "Rob Mallard",
+                "role": "ACTOR",
+                "line": "Discusses Daniel's hard knocks and destructive coping."
+              }
+            },
+            {
+              "say": "With Ken Barlow urging Daniel to treat the new year as a fresh start, could Jodie be his unexpected new woman, or is it someone totally left field?",
+              "visual": {
+                "type": "quote",
+                "text": "He's definitely not making clear-eyed decisions right now.",
+                "by": "Rob Mallard"
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy",
+            "Metro"
+          ],
+          "about": "storyline"
+        },
+        {
+          "pick": 5,
+          "headline": "Idris Nazir Caught Out and Tragic Secret Revealed",
+          "scenes": [
+            {
+              "say": "Over on the cobbles, Idris Nazir has been scheming to buy Underworld from Carla Connor-Swain. Brody Michaelis tried to bring Idris down by tipping off Betsy Connor-Swain about counterfeit goods, but Idris outfoxed him and set him up.",
+              "visual": {
+                "type": "headline",
+                "text": "Idris Nazir Caught Out",
+                "kicker": "DRAMA"
+              }
+            },
+            {
+              "say": "Idris banished Brody after a harsh confrontation, but later showed an unexpected softer side. When Ronnie Bailey was overwhelmed trying to manage Debbie Webster's deteriorating dementia, Idris shared a touching story about his own grandfather being consumed by the same disease, softening Ronnie towards him.",
+              "visual": {
+                "type": "points",
+                "title": "Idris's Soft Side",
+                "items": [
+                  "Relates to Ronnie's struggle",
+                  "Grandfather suffered dementia",
+                  "Offers unexpected support"
+                ]
+              }
+            },
+            {
+              "say": "Despite this moment of humanity, Carla ultimately signed the contracts to sell Underworld to Idris under the condition that her staff keep their jobs. But a twist follows when Leanne Battersby lets slip Idris's plan to turn the factory into a central kitchen for his empire.",
+              "visual": {
+                "type": "name",
+                "name": "Idris Nazir",
+                "role": "CHARACTER",
+                "line": "Hides plans to turn Underworld into a central kitchen."
+              }
+            }
+          ],
+          "sources": [
+            "Digital Spy",
+            "Metro"
+          ],
+          "about": "storyline"
+        }
+      ]
+    }
+  ],
+  "outro": {
+    "say": "That is all the soap gossip for today! Let us know your thoughts in the comments below. Make sure to subscribe so you do not miss our next catch-up in two days. See you then!",
+    "question": "Who do you think picked up the gun in EastEnders?",
+    "poll": [
+      "Ned Hawkins",
+      "Someone Else"
+    ]
+  },
+  "youtube": {
+    "title": "EastEnders Max Branning Gun Showdown & Pregnant Woman Mystery Solved",
+    "description": "Watch our ultimate UK soap catch-up covering the explosive EastEnders Max Branning gun showdown, Emmerdale's terrifying Tom King twist, and Coronation Street's dramatic Ross and Fiz feud. Stay up to date with all the latest drama from your favourite British soaps.",
+    "tags": [
+      "EastEnders",
+      "Emmerdale",
+      "Coronation Street",
+      "Max Branning",
+      "Tom King",
+      "Ross Wilkes",
+      "Soap Catch-Up",
+      "BBC One",
+      "ITV1",
+      "British Soaps",
+      "Soap Spoilers"
+    ],
+    "sources": [
+      "Digital Spy",
+      "Metro"
+    ]
+  },
+  "facebook": {
+    "caption": "Who do you think picked up the gun in EastEnders? Let us know in the comments and catch up on all the latest soap drama now! #EastEnders #Emmerdale #CoronationStreet"
+  },
+  "thumbnail": {
+    "text": "Max Branning Gun Showdown!",
+    "show": "EastEnders",
+    "sub": "Pregnant Woman Mystery Solved"
+  },
+  "mode": "long",
+  "topic": "Max Branning Gun Showdown and Pregnant Woman Mystery",
+  "stories": [
+    "Max Branning Gun Showdown and Pregnant Woman Mystery",
+    "Ned Hawkins Caught Out as Nicola Investigates Beth",
+    "Callum and Elaine Announce Futures as Exits Loom",
+    "Belle Trapped and Attacks Tom King in Horror Twist",
+    "Kim Tate Secret Exposed and Graham Phone Call Explained",
+    "Ruby Shares Major Caleb Decision After Cheating Row",
+    "Ross and Fiz Feud Leads to Sepsis Child Health Crisis",
+    "Daniel Osbourne Mystery Girlfriend Revealed in Shocking Twist",
+    "Idris Nazir Caught Out and Tragic Secret Revealed"
+  ],
+  "words": 1453
+}
