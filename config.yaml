@@ -28,7 +28,7 @@ long:
   min_stories: 5
   max_stories: 9
   target_minutes: 8             # 8+ minutes lets YouTube show mid-roll ads
-  target_words: 1400
+  target_words: 1600            # ~1400+ spoken words gives 8+ minutes (the first test gave 1174 words = 6:19)
   min_seconds: 300              # never publish anything shorter than 5 minutes
   article_chars: 2500           # article text given to Gemini per source
   vision_check: true            # Gemini looks at frames + thumbnail before rendering

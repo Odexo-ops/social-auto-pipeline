@@ -136,7 +136,7 @@ def problems(pkg: dict, picks: list[dict], cfg: dict) -> list[str]:
     if n_stories < L["min_stories"]:
         out.append(f"there are {n_stories} stories; cover at least {L['min_stories']}")
     words = script_words(pkg)
-    lo, hi = int(L["target_words"] * 0.8), int(L["target_words"] * 1.3)
+    lo, hi = int(L["target_words"] * 0.85), int(L["target_words"] * 1.25)
     if not lo <= words <= hi:
         out.append(f"the voiceover is {words} words; it must be {lo} to {hi} (aim for {L['target_words']})")
     return out
