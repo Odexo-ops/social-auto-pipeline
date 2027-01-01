@@ -113,7 +113,7 @@ body { font-family: "Inter", sans-serif; color: var(--white); -webkit-font-smoot
 #thumb { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; display: none; }
 #thumb .tbg { position: absolute; inset: 0; }
 #thumb .tshow { position: absolute; right: -40px; top: 0; bottom: 0; width: 520px; transform: skewX(-10deg); }
-#thumb .tshowname { position: absolute; right: 30px; top: 50px; width: 440px; height: 190px; text-align: center; font-family: "Anton"; font-size: 96px; color: var(--ink);
+#thumb .tshowname { position: absolute; right: 24px; top: 50px; width: 370px; height: 190px; text-align: center; font-family: "Anton"; font-size: 96px; color: var(--ink);
                     text-transform: uppercase; line-height: 1.02; display: flex; align-items: center; justify-content: center; }
 #thumb .ttext { position: absolute; left: 60px; top: 150px; width: 760px; height: 420px; font-family: "Anton"; text-transform: uppercase; line-height: .98;
                 color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,.45); display: flex; align-items: center; }

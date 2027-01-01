@@ -20,7 +20,7 @@ soaps:
 
 # Long videos (long.py, workflow long-video.yml): a 16:9 catch-up of the last two days, fully automatic.
 long:
-  enabled: false                # the daily schedule only makes videos when true (manual runs always work)
+  enabled: true                 # the daily schedule only makes videos when true (manual runs always work)
   series: "Soap Catch-Up"
   every_hours: 44               # one video every two days (a little under 48 so a late GitHub run still counts)
   publish_at: "17:00"           # UK time: before the evening soaps, when UK viewers are online

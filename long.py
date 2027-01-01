@@ -23,6 +23,8 @@ def description(pkg: dict, chapters: list) -> str:
     m = re.search(r"(#[^\n]*)$", text)
     tags = m.group(1).strip() if m else ""
     body = text[: m.start()].strip() if m else text
+    if not tags:
+        tags = " ".join(["#" + re.sub(r"\W", "", s["show"]) for s in pkg["segments"]] + ["#soaps", "#SoapSpoilers"])
     lines = [body, "", "Chapters:"] + [f"{t} {name}" for t, name in chapters]
     lines += ["", f"Sources: {', '.join(yt.get('sources', []))}. Script and voice made with AI tools; "
               "every fact comes from the sources above.", "New catch-up every two days. Subscribe so you don't miss one."]
