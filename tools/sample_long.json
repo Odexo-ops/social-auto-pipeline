@@ -1,0 +1,42 @@
+{
+  "_note": "Invented sample for previewing the long-video look locally (python long.py --sample). Characters and events are made up.",
+  "title_card": "Village shocks and big returns",
+  "intro": {"say": "A surprise return has the whole Square talking. Welcome to Soap Catch-Up, your two-day round-up of British soap news. Today, a wedding on the rocks in the village, and a secret about to explode on the cobbles. Let's get into it."},
+  "segments": [
+    {"show": "EastEnders", "stories": [
+      {"pick": 0, "headline": "A familiar face is back on the Square", "sources": ["Sample News", "Demo Daily"], "about": "storyline",
+       "scenes": [
+        {"say": "Sample character Dana Price is heading back to Walford after three years away, and she is not coming back quietly.", "visual": {"type": "headline", "kicker": "RETURN", "text": "Dana Price is back in Walford"}},
+        {"say": "Her return was confirmed by the show this week. She left after a huge row with her brother, and that row has never been settled.", "visual": {"type": "name", "name": "Dana Price", "role": "CHARACTER", "line": "Left Walford three years ago after a family row"}},
+        {"say": "So here is what fans need to know. She arrives next month. She has a secret. And her brother has no idea she is coming.", "visual": {"type": "points", "title": "What we know", "items": ["She arrives next month", "She is hiding a secret", "Her brother has no idea"]}},
+        {"say": "Is she back to make peace, or to settle a score? Tell us in the comments.", "visual": {"type": "versus", "title": "Why is she back?", "left": "To make peace", "right": "To settle a score"}}
+       ]},
+      {"pick": 1, "headline": "The cafe is up for sale", "sources": ["Demo Daily"], "about": "storyline",
+       "scenes": [
+        {"say": "Over at the cafe, the sign in the window says it all. It is up for sale.", "visual": {"type": "headline", "kicker": "TWIST", "text": "The cafe is up for sale"}},
+        {"say": "Reports say the owner has been struggling for months, and the deadline to find a buyer is just two weeks away.", "visual": {"type": "stat", "value": "2 weeks", "label": "to find a buyer before the doors close"}}
+       ]}
+    ]},
+    {"show": "Emmerdale", "stories": [
+      {"pick": 2, "headline": "Wedding day disaster in the village", "sources": ["Sample News", "Demo Daily"], "about": "storyline",
+       "scenes": [
+        {"say": "In the village, a wedding that was meant to be perfect is falling apart before it has even started.", "visual": {"type": "headline", "kicker": "WEDDING", "text": "Wedding day disaster in the village"}},
+        {"say": "First the venue floods. Then the best man goes missing. And on the morning itself, a letter arrives that changes everything.", "visual": {"type": "timeline", "steps": ["The venue floods", "Best man vanishes", "A letter arrives", "The wedding is off?"]}},
+        {"say": "A spokesperson for the show said viewers should expect the unexpected. Those were their words, and they sound like a warning.", "visual": {"type": "quote", "text": "Viewers should expect the unexpected.", "by": "Show spokesperson"}}
+       ]}
+    ]},
+    {"show": "Coronation Street", "stories": [
+      {"pick": 3, "headline": "A secret about to explode on the cobbles", "sources": ["Sample News"], "about": "storyline",
+       "scenes": [
+        {"say": "And finally, on the cobbles, a secret that has been kept for ten years is about to come out.", "visual": {"type": "headline", "kicker": "SPOILER", "text": "A ten year secret is about to come out"}},
+        {"say": "Ten years. That is how long sample character Frank Hollis has kept quiet about what really happened the night of the factory fire.", "visual": {"type": "stat", "value": "10 years", "label": "of keeping quiet about the factory fire"}},
+        {"say": "The episode airs next week. Should he come clean, or keep the secret buried? Let us know what you think.", "visual": {"type": "versus", "title": "What should Frank do?", "left": "Come clean", "right": "Keep it buried"}}
+       ]}
+    ]}
+  ],
+  "outro": {"say": "That's your catch-up. A return, a sale, a wedding in chaos and a secret on the cobbles. So, the big question: is Dana back for good or for trouble? Vote in the comments, and subscribe for the next catch-up in two days.", "question": "Is Dana back for good or for trouble?", "poll": ["For good", "For trouble"]},
+  "youtube": {"title": "EastEnders return, Emmerdale wedding chaos | Soap Catch-Up", "description": "Sample description.\n\n#EastEnders #Emmerdale #Corrie #soaps", "tags": ["eastenders", "emmerdale", "coronation street"]},
+  "facebook": {"caption": "Back for good or for trouble? #EastEnders #soaps #uktv"},
+  "thumbnail": {"text": "SHE'S BACK!", "show": "EastEnders", "sub": "Plus wedding chaos"},
+  "stories": ["A familiar face is back on the Square", "The cafe is up for sale", "Wedding day disaster in the village", "A secret about to explode on the cobbles"]
+}

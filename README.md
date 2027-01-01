@@ -22,6 +22,28 @@ so keep it general, or do a dry run first to see what is in the news.
 
 `mode: trends` in `config.yaml` brings back the old format. Tests: `pip install pytest && python -m pytest -q`.
 
+## Long videos (every two days, fully automatic)
+
+`long.py` + workflow **long-video** make an 8-minute 1920x1080 "Soap Catch-Up" and publish it at 17:00 UK time:
+
+```
+soap headlines from the last 60 hours
+  -> Gemini lists candidate stories + what fans would search for each
+  -> demand score: YouTube views on recent videos about it (UK) + number of sources + Google Trends
+  -> the most wanted story LEADS the video (longest part, title, thumbnail); the next ones follow
+  -> the articles behind the stories are fetched, Gemini writes chapters -> stories -> scenes with visuals
+  -> fact check against the articles (unsupported claims are sent back to be fixed)
+  -> Kokoro voice + generated music/sound effects (nothing to license)
+  -> animated HTML/GSAP page, every frame drawn in headless Chromium (src/web), encoded with ffmpeg
+  -> checks: text fits, Gemini looks at a frame of every scene + the thumbnail, no black/frozen/silent parts
+  -> YouTube (chapters in the description, custom thumbnail) + Facebook Page video
+```
+
+Nothing is published if a check fails (the run is marked failed and tries again the next day).
+Preview the look on your computer without any keys: `pip install playwright static-ffmpeg && python -m playwright install chromium && python long.py --sample`
+(video in `work/long/long.mp4`). Settings: `long:` in `config.yaml`.
+Custom thumbnails need a phone-verified YouTube channel (youtube.com/verify).
+
 ## Status of each platform (honest)
 
 | Platform | Auto? | Notes |

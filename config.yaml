@@ -18,6 +18,24 @@ soaps:
           "actors' private lives unless they announced it themselves", "anything about real children",
           "unconfirmed rumours stated as fact"]
 
+# Long videos (long.py, workflow long-video.yml): a 16:9 catch-up of the last two days, fully automatic.
+long:
+  enabled: false                # the daily schedule only makes videos when true (manual runs always work)
+  series: "Soap Catch-Up"
+  every_hours: 44               # one video every two days (a little under 48 so a late GitHub run still counts)
+  publish_at: "17:00"           # UK time: before the evening soaps, when UK viewers are online
+  max_age_hours: 60             # news window
+  min_stories: 5
+  max_stories: 9
+  target_minutes: 8             # 8+ minutes lets YouTube show mid-roll ads
+  target_words: 1400
+  min_seconds: 300              # never publish anything shorter than 5 minutes
+  article_chars: 2500           # article text given to Gemini per source
+  vision_check: true            # Gemini looks at frames + thumbnail before rendering
+  facebook: true                # also post as a normal Page video (in-stream ads need 3+ minutes)
+  render_workers: 0             # 0 = one per CPU
+  fps: 25
+
 channel:
   name: "Trend Nook"
 

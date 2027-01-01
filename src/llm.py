@@ -1,4 +1,5 @@
 """Gemini (free tier) for topic choice, script and metadata."""
+import base64
 import json
 import re
 import time
@@ -50,11 +51,13 @@ def _fallback_models(key: str, skip: str) -> list[str]:
     return (["gemini-flash-lite-latest"] if "gemini-flash-lite-latest" != skip else []) + flash[:5]
 
 
-def _call(model: str, prompt: str) -> str:
+def _call(model: str, prompt: str, images: list[bytes] | None = None, temperature: float = 0.8) -> str:
     key = env("GEMINI_API_KEY")
+    parts = [{"text": prompt}] + [{"inline_data": {"mime_type": "image/jpeg",
+                                                   "data": base64.b64encode(b).decode()}} for b in images or []]
     body = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json"},
+        "contents": [{"parts": parts}],
+        "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
     }
     global _working
     first = _working or model
@@ -85,8 +88,8 @@ def clean_hashtags(text: str) -> str:
     return (head + " " if head else "") + " ".join("#" + t for t in tags)
 
 
-def ask_json(model: str, prompt: str) -> dict:
-    text = _call(model, prompt)
+def ask_json(model: str, prompt: str, images: list[bytes] | None = None, temperature: float = 0.8) -> dict:
+    text = _call(model, prompt, images, temperature)
     text = re.sub(r"^```(?:json)?|```$", "", text.strip(), flags=re.M).strip()
     data = json.loads(text)
     if isinstance(data, list) and data and isinstance(data[0], dict):

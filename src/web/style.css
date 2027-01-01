@@ -1,0 +1,124 @@
+@font-face { font-family: "Anton"; src: url("fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "Inter"; src: url("fonts/Inter.ttf"); font-weight: 100 900; }
+
+:root { --c0: #2b1650; --c1: #0b1026; --acc: #ffb703; --acc2: #ffb703; --ink: #0d1022; --white: #fff; --y: #ffd23f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1026; }
+body { font-family: "Inter", sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.abs { position: absolute; }
+.hide { opacity: 0; }
+
+/* ---------- background ---------- */
+#bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 20% 10%, var(--c0) 0%, var(--c1) 70%); }
+.blob { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; opacity: .32;
+        background: radial-gradient(circle, var(--acc) 0%, rgba(0,0,0,0) 62%); will-change: transform; }
+#grid { position: absolute; inset: -200px; opacity: .07;
+        background-image: linear-gradient(rgba(255,255,255,.9) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.9) 1px, transparent 1px);
+        background-size: 80px 80px; transform: perspective(900px) rotateX(58deg) translateY(300px); transform-origin: 50% 100%; }
+#water { position: absolute; left: 0; top: 330px; white-space: nowrap; font-family: "Anton"; font-size: 420px; line-height: 1;
+         color: transparent; -webkit-text-stroke: 3px rgba(255,255,255,.06); text-transform: uppercase; letter-spacing: 8px; }
+.dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); }
+#vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); }
+#grain { position: absolute; inset: 0; opacity: .035; }
+
+/* ---------- HUD ---------- */
+#brand { position: absolute; left: 70px; top: 52px; display: flex; align-items: center; gap: 18px; }
+#brand .logo { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.18);
+               padding: 10px 22px 10px 14px; border-radius: 40px; font-weight: 800; font-size: 26px; letter-spacing: 2px; }
+#brand .logo i { width: 18px; height: 18px; border-radius: 50%; background: #ff3b5c; box-shadow: 0 0 0 6px rgba(255,59,92,.25); }
+.showtag { background: var(--acc); color: var(--ink); padding: 11px 24px; border-radius: 40px; font-weight: 900; font-size: 26px;
+           letter-spacing: 1.5px; text-transform: uppercase; }
+#date { position: absolute; right: 70px; top: 60px; font-weight: 700; font-size: 26px; letter-spacing: 2px; opacity: .8; text-transform: uppercase; }
+#progress { position: absolute; left: 70px; right: 70px; bottom: 36px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: visible; }
+#progress .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 4px; background: var(--acc); transform-origin: 0 50%; }
+#progress .tick { position: absolute; top: -5px; width: 4px; height: 18px; border-radius: 2px; background: rgba(255,255,255,.55); }
+
+/* ---------- captions ---------- */
+.cap { position: absolute; left: 160px; right: 160px; bottom: 90px; height: 96px; display: flex; justify-content: center; align-items: center; }
+.cap span.box { display: inline-block; background: rgba(8,10,24,.72); border-radius: 20px; padding: 14px 30px; font-weight: 800; font-size: 46px;
+                line-height: 1.15; white-space: nowrap; max-width: 1600px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.cap b { font-weight: 800; color: #fff; }
+.cap b.on { color: var(--y); }
+
+/* ---------- scenes ---------- */
+.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.stage { position: absolute; left: 160px; top: 160px; width: 1600px; height: 660px; }
+.fit { overflow: hidden; }
+.kicker { display: inline-block; background: var(--acc); color: var(--ink); font-weight: 900; font-size: 34px; letter-spacing: 3px;
+          padding: 10px 26px; border-radius: 10px; text-transform: uppercase; }
+.counter { position: absolute; right: 0; top: 6px; font-weight: 800; font-size: 28px; letter-spacing: 3px; opacity: .75; }
+.big { font-family: "Anton"; text-transform: uppercase; line-height: 1.04; letter-spacing: 1px; }
+.big .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 6px; }
+.big .w > span { display: inline-block; }
+.bar { height: 12px; border-radius: 6px; background: var(--acc); transform-origin: 0 50%; }
+.src { position: absolute; right: 70px; bottom: 60px; font-size: 22px; font-weight: 600; opacity: .6; letter-spacing: 1px; }
+
+.card { background: #fff; color: var(--ink); border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.glass { background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.14); border-radius: 28px; }
+
+.pt { display: flex; align-items: center; gap: 30px; padding: 0 40px; height: 150px; }
+.pt .num { flex: none; width: 86px; height: 86px; border-radius: 50%; background: var(--acc); color: var(--ink); font-family: "Anton"; font-size: 50px;
+           display: flex; align-items: center; justify-content: center; }
+.pt .txt { font-weight: 800; font-size: 48px; line-height: 1.12; height: 110px; display: flex; align-items: center; flex: 1; }
+
+.role { display: inline-block; padding: 10px 24px; border-radius: 10px; font-weight: 900; font-size: 30px; letter-spacing: 3px; }
+.role.CHARACTER { background: var(--acc); color: var(--ink); }
+.role.ACTOR { background: #fff; color: var(--ink); }
+.avatar { width: 340px; height: 340px; border-radius: 50%; background: rgba(255,255,255,.1); border: 4px solid rgba(255,255,255,.2);
+          display: flex; align-items: center; justify-content: center; }
+.ring { position: absolute; border-radius: 50%; border: 6px dashed var(--acc); opacity: .7; }
+
+.vs { width: 170px; height: 170px; border-radius: 50%; background: var(--y); color: var(--ink); font-family: "Anton"; font-size: 80px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 14px rgba(255,255,255,.12); }
+.side { width: 690px; height: 380px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+.side .t { font-family: "Anton"; font-size: 80px; line-height: 1.05; text-transform: uppercase; width: 100%; height: 300px;
+           display: flex; align-items: center; justify-content: center; }
+
+.node { position: absolute; width: 56px; height: 56px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 12px rgba(255,255,255,.12); }
+.step { position: absolute; width: 360px; height: 190px; text-align: center; font-weight: 800; font-size: 40px; line-height: 1.15;
+        display: flex; align-items: flex-start; justify-content: center; }
+.qmark { font-family: "Anton"; font-size: 420px; line-height: 1; color: var(--acc); opacity: .9; }
+
+/* ---------- chapter stinger ---------- */
+.sting { position: absolute; inset: 0; overflow: hidden; }
+.sting .panel { position: absolute; top: -200px; bottom: -200px; left: -300px; width: 2600px; transform: skewX(-14deg); }
+.sting .p1 { background: var(--sacc); }
+.sting .p2 { background: #fff; }
+.sting .p3 { background: var(--ink); }
+.sting .name { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font-family: "Anton"; font-size: 230px; line-height: 1;
+               color: var(--ink); text-transform: uppercase; letter-spacing: 6px; white-space: nowrap; }
+.sting .name span { display: inline-block; }
+.sting .next { position: absolute; left: 0; right: 0; top: 340px; text-align: center; font-weight: 900; font-size: 40px; letter-spacing: 14px; color: var(--ink); opacity: .75; }
+
+/* ---------- intro / outro ---------- */
+.logo-big { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: "Anton"; font-size: 210px; line-height: 1;
+            text-transform: uppercase; letter-spacing: 6px; }
+.logo-big span { display: inline-block; }
+.chip { display: inline-block; padding: 16px 34px; border-radius: 50px; font-weight: 900; font-size: 34px; letter-spacing: 2px; color: var(--ink);
+        text-transform: uppercase; margin: 0 10px; }
+.tease { display: flex; align-items: center; gap: 26px; height: 120px; padding: 0 36px; margin-bottom: 22px; }
+.tease .n { font-family: "Anton"; font-size: 64px; color: var(--acc); width: 60px; }
+.tease .t { font-weight: 800; font-size: 44px; line-height: 1.1; height: 100px; display: flex; align-items: center; flex: 1; }
+.poll { width: 720px; height: 200px; border-radius: 30px; display: flex; align-items: center; gap: 30px; padding: 0 40px; color: var(--ink); }
+.poll .l { flex: none; width: 110px; height: 110px; border-radius: 50%; background: rgba(0,0,0,.15); font-family: "Anton"; font-size: 64px;
+           display: flex; align-items: center; justify-content: center; }
+.poll .t { font-family: "Anton"; font-size: 70px; text-transform: uppercase; line-height: 1.05; height: 150px; display: flex; align-items: center; flex: 1; }
+.sub { display: flex; align-items: center; gap: 20px; background: #ff0033; color: #fff; padding: 26px 56px; border-radius: 60px; font-weight: 900;
+       font-size: 54px; letter-spacing: 3px; }
+.sub.done { background: #3a3f55; }
+.cursor { width: 70px; height: 70px; }
+
+/* ---------- thumbnail ---------- */
+#thumb { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; display: none; }
+#thumb .tbg { position: absolute; inset: 0; }
+#thumb .tshow { position: absolute; right: -40px; top: 0; bottom: 0; width: 520px; transform: skewX(-10deg); }
+#thumb .tshowname { position: absolute; right: 30px; top: 50px; width: 440px; height: 190px; text-align: center; font-family: "Anton"; font-size: 96px; color: var(--ink);
+                    text-transform: uppercase; line-height: 1.02; display: flex; align-items: center; justify-content: center; }
+#thumb .ttext { position: absolute; left: 60px; top: 150px; width: 760px; height: 420px; font-family: "Anton"; text-transform: uppercase; line-height: .98;
+                color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,.45); display: flex; align-items: center; }
+#thumb .tsub { position: absolute; left: 60px; bottom: 60px; background: var(--y); color: var(--ink); font-weight: 900; font-size: 38px; padding: 12px 24px;
+               border-radius: 12px; text-transform: uppercase; max-width: 760px; white-space: nowrap; overflow: hidden; }
+#thumb .tbadge { position: absolute; left: 60px; top: 50px; background: #ff3b5c; color: #fff; font-weight: 900; font-size: 34px; padding: 10px 22px;
+                 border-radius: 12px; letter-spacing: 2px; }
+#thumb .tbig { position: absolute; right: 70px; bottom: 30px; font-family: "Anton"; font-size: 330px; line-height: 1; color: var(--ink); opacity: .9; }

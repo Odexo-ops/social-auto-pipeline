@@ -17,6 +17,19 @@ def _plain(text: str) -> str:
     return text.replace("<", "").replace(">", "")
 
 
+def set_thumbnail(video_id: str, image: Path) -> None:
+    """Custom thumbnails need a phone-verified channel; a failure here never undoes the upload."""
+    yt = build("youtube", "v3", credentials=_creds(), cache_discovery=False)
+    yt.thumbnails().set(videoId=video_id, media_body=MediaFileUpload(str(image), mimetype="image/jpeg")).execute()
+    log.info("youtube: thumbnail set for %s", video_id)
+
+
+def _creds() -> Credentials:
+    return Credentials(token=None, refresh_token=env("YOUTUBE_REFRESH_TOKEN"), client_id=env("YOUTUBE_CLIENT_ID"),
+                       client_secret=env("YOUTUBE_CLIENT_SECRET"), token_uri="https://oauth2.googleapis.com/token",
+                       scopes=["https://www.googleapis.com/auth/youtube.upload"])
+
+
 def upload(video: Path, meta: dict, privacy: str, category_id: str = "24",
            when: datetime | None = None) -> str:
     cid = env("YOUTUBE_CLIENT_ID")

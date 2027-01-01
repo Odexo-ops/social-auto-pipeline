@@ -46,6 +46,20 @@ def env(name: str, required: bool = True) -> str | None:
     return val
 
 
+def ensure_ffmpeg() -> None:
+    """GitHub Actions installs ffmpeg with apt; on a laptop the static-ffmpeg package can supply it."""
+    import shutil
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        return
+    try:
+        import static_ffmpeg
+        static_ffmpeg.add_paths()
+    except ImportError:
+        pass
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg not found: install it or `pip install static-ffmpeg`")
+
+
 def load_history() -> list[dict]:
     if HISTORY_FILE.exists():
         return json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
