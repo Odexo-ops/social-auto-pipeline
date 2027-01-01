@@ -113,6 +113,17 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+      - name: Small preview on the "preview" branch (easy to open on any connection)
+        if: always() && hashFiles('work/long/long.mp4') != ''
+        run: |
+          mkdir -p /tmp/preview && cd /tmp/preview
+          ffmpeg -loglevel error -y -i "$GITHUB_WORKSPACE/work/long/long.mp4" -vf scale=1280:720 -c:v libx264 -preset veryfast -crf 32 \
+            -c:a aac -b:a 96k -movflags +faststart preview.mp4
+          cp "$GITHUB_WORKSPACE/work/long/qa/thumbnail.jpg" "$GITHUB_WORKSPACE/work/long/description.txt" "$GITHUB_WORKSPACE/work/long/package.json" .
+          git init -q -b preview && git add -A
+          git -c user.name=auto-post-bot -c user.email=actions@users.noreply.github.com commit -qm "preview ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" preview
+
       - name: Commit history
         if: always()
         run: |
