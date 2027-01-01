@@ -33,7 +33,8 @@ def youtube_views(query: str, key: str | None, hours: int = 72, token: str | Non
     r = HTTP.get(f"{API}/search", timeout=20, headers=auth.get("headers"), params={
         "part": "id", "q": query, "type": "video", "maxResults": 10, "order": "relevance",
         "publishedAfter": since, "regionCode": "GB", "relevanceLanguage": "en", **auth["params"]})
-    r.raise_for_status()
+    if not r.ok:
+        raise RuntimeError(f"{r.status_code}: {r.text[:200]}")
     ids = [i["id"]["videoId"] for i in r.json().get("items", []) if i.get("id", {}).get("videoId")]
     if not ids:
         return 0
